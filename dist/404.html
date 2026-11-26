@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Página 404 do Raiz: o GitHub Pages mostra esta página quando alguém abre um endereço que não existe.
+     O CSS fica aqui dentro porque esta página pode abrir em qualquer endereço do site,
+     e aí o caminho ./css/styles.css não funcionaria. As cores são as mesmas do guia de identidade. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página não encontrada · Raiz</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      box-sizing: border-box;
+      background: #f5f4ee;
+      color: #16211a;
+      font-family: Inter, Arial, sans-serif;
+      text-align: center;
+    }
+    main { max-width: 420px; }
+    svg { width: 56px; height: 56px; color: #2f6b3c; }
+    h1 { font-size: 28px; margin: 16px 0 8px; }
+    p { color: #5a675e; line-height: 1.5; }
+    a {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: #2f6b3c;
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    a:hover { background: #1f4a29; }
+    a:focus-visible { outline: 3px solid #7bc489; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20C4 11.5 10.5 4.6 20.5 3.5C19.5 13.5 13 20 5 20M4.5 20C8.5 16 12.5 13 17 11.2"/></svg>
+    <h1>Página não encontrada</h1>
+    <p>Esse endereço não existe no Raiz. Pode ser um link digitado errado ou uma página antiga.</p>
+    <a id="voltar" href="/Raiz-Fase4/">Voltar para o Raiz</a>
+  </main>
+  <script>
+    // No GitHub Pages o site fica em /nome-do-repositorio/. Pega esse nome do endereço atual,
+    // assim o botão continua certo mesmo se o repositório for renomeado.
+    const pasta = location.pathname.split('/')[1]
+    if (pasta) {
+      document.getElementById('voltar').href = '/' + pasta + '/'
+    }
+  </script>
+</body>
+</html>

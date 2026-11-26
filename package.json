@@ -1,9 +1,10 @@
 {
-  "name": "raiz-fase3",
+  "name": "raiz-fase4",
   "version": "1.0.0",
-  "description": "Raiz: protótipo das telas (FIAP PBL Fase 3)",
+  "description": "Raiz: protótipo das telas (FIAP PBL Fase 4)",
   "scripts": {
-    "build": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/styles.css --watch"
+    "build": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/styles.css --watch",
+    "build:site": "npx @tailwindcss/cli -i ./src/input.css -o ./dist/css/styles.css --minify"
   },
   "dependencies": {
     "@tailwindcss/cli": "^4.3.3",

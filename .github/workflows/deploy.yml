@@ -1,0 +1,54 @@
+# Deploy do Raiz no GitHub Pages.
+# Toda vez que alguém sobe código na main, o GitHub roda estes passos sozinho:
+# instala o Tailwind, gera o CSS já minificado e publica a pasta dist/.
+# Assim o site no ar sempre fica igual ao código da main, mesmo que alguém
+# esqueça de rodar o build antes de subir.
+name: Deploy no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Botão "Run workflow" na aba Actions, para publicar de novo na mão se precisar
+  workflow_dispatch:
+
+# Permissões mínimas: ler o código e publicar no Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Se duas pessoas subirem quase juntas, só o deploy mais novo continua
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v6
+
+      - name: Instalar o Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar as dependências (Tailwind)
+        run: npm ci
+
+      - name: Gerar o CSS minificado
+        run: npm run build:site
+
+      - name: Empacotar a pasta dist
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Raiz · Caderno de campo digital</title>
-  <meta name="description" content="Raiz: caderno de campo digital para a agricultura familiar. Protótipo das telas, PBL Fase 3 FIAP.">
+  <meta name="description" content="Raiz: caderno de campo digital para a agricultura familiar. Protótipo das telas, PBL Fase 4 FIAP.">
   <link rel="icon" href="./images/raiz-folha.svg">
   <link rel="stylesheet" href="./css/styles.css">
 </head>
@@ -170,6 +170,52 @@
       <h2 id="titulo-talhoes" class="text-3xl font-extrabold tracking-tight">Talhões e lotes</h2>
       <p class="mb-6 text-texto-2 dark:text-slate-300">Prazo de carência, colheita com etiqueta e o relatório de tudo o que foi registrado.</p>
 
+      <!-- Pesquisa e filtro dos talhões (Fase 4): a lista abaixo muda conforme a pessoa digita ou escolhe uma opção -->
+      <p id="talhoes-proxima" class="mb-4 flex items-center gap-2 rounded-2xl bg-folha px-4 py-3 font-semibold dark:bg-noite-card"></p>
+
+      <div id="filtro-talhoes" role="search" aria-label="Pesquisar talhões" class="mb-4 flex flex-col gap-4 rounded-2xl border border-borda bg-white p-4 dark:border-noite-borda dark:bg-noite-card">
+        <div class="grid gap-4 md:grid-cols-3">
+          <div class="md:col-span-2">
+            <label for="busca-talhao" class="mb-1 block font-semibold">Buscar talhão</label>
+            <!-- list liga o campo ao datalist: o navegador sugere nomes e culturas enquanto a pessoa digita -->
+            <input type="search" id="busca-talhao" list="sugestoes-talhao" placeholder="Nome ou cultura, ex: tomate" autocomplete="off" aria-describedby="dica-busca" class="w-full rounded-xl border border-borda bg-white px-4 py-3 dark:border-noite-borda dark:bg-noite">
+            <datalist id="sugestoes-talhao"></datalist>
+            <p id="dica-busca" class="mt-1 text-sm text-texto-2 dark:text-slate-300">Pode digitar sem acento.</p>
+          </div>
+          <div>
+            <label for="ordem-talhoes" class="mb-1 block font-semibold">Ordenar por</label>
+            <select id="ordem-talhoes" class="w-full rounded-xl border border-borda bg-white px-4 py-3 dark:border-noite-borda dark:bg-noite">
+              <option value="numero">Número do talhão</option>
+              <option value="carencia">Menos dias para colher</option>
+              <option value="area">Maior área</option>
+              <option value="cultura">Cultura (A a Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Situação em botões grandes (melhor para tocar no celular do que um select). O número de cada botão é preenchido pelo JS -->
+        <div>
+          <p id="titulo-situacao" class="mb-2 font-semibold">Situação</p>
+          <div id="filtro-situacao" role="group" aria-labelledby="titulo-situacao" class="flex flex-wrap gap-2">
+            <button type="button" data-situacao="todos" aria-pressed="true" class="botao-situacao rounded-full border-2 px-4 py-2 font-semibold duration-300 hover:border-raiz dark:hover:border-broto">Todos <span class="contagem-situacao"></span></button>
+            <button type="button" data-situacao="liberado" aria-pressed="false" class="botao-situacao rounded-full border-2 px-4 py-2 font-semibold duration-300 hover:border-raiz dark:hover:border-broto">Liberados <span class="contagem-situacao"></span></button>
+            <button type="button" data-situacao="carencia" aria-pressed="false" class="botao-situacao rounded-full border-2 px-4 py-2 font-semibold duration-300 hover:border-raiz dark:hover:border-broto">Em carência <span class="contagem-situacao"></span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <!-- aria-live avisa o leitor de tela quando o número muda -->
+        <p id="talhoes-contador" aria-live="polite" class="text-sm font-semibold text-texto-2 dark:text-slate-300"></p>
+        <button type="button" id="btn-limpar-filtros" class="hidden rounded-xl border-2 border-raiz px-4 py-2 text-sm font-semibold text-raiz duration-300 hover:bg-raiz hover:text-white dark:border-broto dark:text-broto">Limpar filtros</button>
+      </div>
+
+      <div id="talhoes-vazio" class="mb-6 hidden rounded-2xl border border-dashed border-borda p-6 text-center text-texto-2 dark:border-noite-borda dark:text-slate-300">
+        <p class="font-semibold">Nenhum talhão encontrado.</p>
+        <p class="mt-1 text-sm">Confira o que foi digitado ou troque a situação.</p>
+        <button type="button" id="btn-limpar-vazio" class="mt-4 rounded-xl bg-raiz px-5 py-3 font-semibold text-white duration-300 hover:bg-raiz-escuro">Ver todos os talhões</button>
+      </div>
+
       <div id="lista-talhoes" class="grid gap-6 md:grid-cols-2"></div>
 
       <div class="mt-6 grid gap-6 md:grid-cols-2">
@@ -332,7 +378,7 @@
   </main>
 
   <footer class="mx-auto max-w-6xl px-4 pb-24 text-sm text-texto-2 dark:text-slate-400 md:pb-8">
-    Raiz · caderno de campo digital · protótipo acadêmico FIAP · PBL Fase 3 · 2026. Nomes, lugares e números são dados de demonstração.
+    Raiz · caderno de campo digital · protótipo acadêmico FIAP · PBL Fase 4 · 2026. Nomes, lugares e números são dados de demonstração.
   </footer>
 
   <script src="./js/app.js"></script>

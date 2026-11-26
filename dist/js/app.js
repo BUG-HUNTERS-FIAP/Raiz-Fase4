@@ -1,5 +1,5 @@
 // =====================================================================
-// Raiz · protótipo das telas (FIAP · PBL Fase 3)
+// Raiz · protótipo das telas (FIAP · PBL Fase 4)
 // Tudo aqui usa o que vimos nas aulas: variáveis, objetos, arrays,
 // funções, if/else, for, objeto Date e acesso a elementos (DOM).
 // Os dados ficam em arrays na memória: ao recarregar a página, o
@@ -19,7 +19,12 @@ const produtos = [
 
 const talhoes = [
   { id: 1, nome: 'Talhão 1', cultura: 'Tomate', area: '0,5 hectare' },
-  { id: 2, nome: 'Talhão 2', cultura: 'Alface', area: '0,3 hectare' }
+  { id: 2, nome: 'Talhão 2', cultura: 'Alface', area: '0,3 hectare' },
+  // Fase 4: mais talhões para a pesquisa e o filtro fazerem sentido
+  { id: 3, nome: 'Talhão 3', cultura: 'Pepino', area: '0,4 hectare' },
+  { id: 4, nome: 'Talhão 4', cultura: 'Cenoura', area: '0,6 hectare' },
+  { id: 5, nome: 'Talhão 5', cultura: 'Couve', area: '0,2 hectare' },
+  { id: 6, nome: 'Talhão 6', cultura: 'Morango', area: '0,3 hectare' }
 ]
 
 // Registros iniciais com datas contadas a partir de hoje,
@@ -27,7 +32,11 @@ const talhoes = [
 const registros = [
   { talhao: 1, produto: 'Calda bordalesa', quantidade: 5, unidade: 'litros', carencia: 3, data: diasAtras(1), receituario: 'Rec. 2026-118' },
   { talhao: 1, produto: 'Adubo orgânico', quantidade: 40, unidade: 'kg', carencia: 0, data: diasAtras(12), receituario: '' },
-  { talhao: 2, produto: 'Adubo orgânico', quantidade: 30, unidade: 'kg', carencia: 0, data: diasAtras(12), receituario: '' }
+  { talhao: 2, produto: 'Adubo orgânico', quantidade: 30, unidade: 'kg', carencia: 0, data: diasAtras(12), receituario: '' },
+  { talhao: 3, produto: 'Calda bordalesa', quantidade: 4, unidade: 'litros', carencia: 3, data: diasAtras(2), receituario: 'Rec. 2026-121' },
+  { talhao: 4, produto: 'Calcário', quantidade: 60, unidade: 'kg', carencia: 0, data: diasAtras(20), receituario: '' },
+  { talhao: 5, produto: 'Calda bordalesa', quantidade: 2, unidade: 'litros', carencia: 3, data: diasAtras(0), receituario: 'Rec. 2026-124' },
+  { talhao: 6, produto: 'Óleo de neem', quantidade: 2, unidade: 'litros', carencia: 0, data: diasAtras(5), receituario: '' }
 ]
 
 const lotes = []
@@ -224,7 +233,8 @@ function atualizarInicio() {
     cartao.type = 'button'
     cartao.append(criar('strong', 'text-lg', `${t.nome} · ${t.cultura}`))
     cartao.append(criarSeloCarencia(t.id))
-    cartao.addEventListener('click', () => mostrarSecao('talhoes'))
+    // Abre a tela Talhões já filtrada no talhão clicado
+    cartao.addEventListener('click', () => abrirTalhao(t))
     areaTalhoes.append(cartao)
   }
 
@@ -313,15 +323,213 @@ formRegistro.addEventListener('submit', (evento) => {
 
 // ---------- 8. Tela Talhões e lotes ----------
 
-function atualizarTalhoes() {
+// Pesquisa e filtro dos talhões (Fase 4)
+const campoBusca = document.getElementById('busca-talhao')
+const campoOrdem = document.getElementById('ordem-talhoes')
+const botoesSituacao = document.querySelectorAll('.botao-situacao')
+
+// Classes do botão de situação escolhido e do botão normal
+const classesAtivo = ['border-raiz', 'bg-raiz', 'text-white', 'dark:border-broto', 'dark:bg-broto', 'dark:text-noite']
+const classesInativo = ['border-borda', 'bg-white', 'dark:border-noite-borda', 'dark:bg-noite']
+
+// A situação escolhida fica guardada aqui: 'todos', 'liberado' ou 'carencia'.
+let situacaoEscolhida = 'todos'
+
+// Tira os acentos e deixa tudo minúsculo, assim "talhao" acha "Talhão"
+// e "TOMATE" acha "Tomate". Quem está no campo nem sempre digita acento.
+// Troca letra por letra, então o texto continua com o mesmo tamanho
+// (isso é usado no destaque da busca, mais abaixo).
+function semAcento(texto) {
+  const comAcento = 'áàâãéêíóôõúç'
+  const trocaPor = 'aaaaeeiooouc'
+  let resultado = ''
+  const minusculo = texto.toLowerCase()
+  for (let i = 0; i < minusculo.length; i++) {
+    const letra = minusculo[i]
+    const posicao = comAcento.indexOf(letra)
+    if (posicao >= 0) {
+      resultado += trocaPor[posicao]
+    } else {
+      resultado += letra
+    }
+  }
+  return resultado
+}
+
+// O que a pessoa digitou, já sem acento e minúsculo.
+function textoBuscado() {
+  return semAcento(campoBusca.value.trim())
+}
+
+// '0,5 hectare' vira o número 0.5, para dar para ordenar pela área.
+function areaEmNumero(talhao) {
+  return Number(talhao.area.split(' ')[0].replace(',', '.'))
+}
+
+// Aplicação que está segurando a colheita: a de carência que termina por último.
+// Usada para saber quantos dias de carência já passaram (barra de progresso).
+function aplicacaoQueSegura(talhaoId) {
+  let escolhida = null
+  for (let i = 0; i < registros.length; i++) {
+    const r = registros[i]
+    if (r.talhao === talhaoId && r.carencia > 0) {
+      if (escolhida === null || somarDias(r.data, r.carencia) > somarDias(escolhida.data, escolhida.carencia)) {
+        escolhida = r
+      }
+    }
+  }
+  return escolhida
+}
+
+// O talhão passa na busca se o nome ou a cultura tiver o que foi digitado.
+function passaNaBusca(talhao, busca) {
+  return semAcento(`${talhao.nome} ${talhao.cultura}`).includes(busca)
+}
+
+function passaNaSituacao(talhao, situacao) {
+  const dias = diasParaColher(talhao.id)
+  if (situacao === 'liberado') {
+    return dias === 0
+  }
+  if (situacao === 'carencia') {
+    return dias > 0
+  }
+  return true
+}
+
+// Devolve os talhões que passam na busca e na situação, já na ordem escolhida.
+function talhoesFiltrados() {
+  const busca = textoBuscado()
+  const resultado = talhoes.filter((t) => passaNaBusca(t, busca) && passaNaSituacao(t, situacaoEscolhida))
+
+  // filter já devolve um array novo, então o sort não mexe no array talhoes
+  // (o select da colheita e a tela Início continuam na ordem original).
+  const ordem = campoOrdem.value
+  resultado.sort((a, b) => {
+    if (ordem === 'carencia' && diasParaColher(a.id) !== diasParaColher(b.id)) {
+      return diasParaColher(a.id) - diasParaColher(b.id)
+    }
+    if (ordem === 'area' && areaEmNumero(a) !== areaEmNumero(b)) {
+      return areaEmNumero(b) - areaEmNumero(a)
+    }
+    if (ordem === 'cultura' && a.cultura !== b.cultura) {
+      return a.cultura.localeCompare(b.cultura, 'pt-BR')
+    }
+    // Empate ou ordem padrão: pelo número do talhão
+    return a.id - b.id
+  })
+  return resultado
+}
+
+// Título do cartão com a parte buscada marcada em amarelo (<mark>).
+// Monta com append de texto, nunca com innerHTML, para o que foi digitado não virar HTML.
+function criarTituloComDestaque(texto, busca) {
+  const titulo = criar('h3', 'text-2xl font-extrabold')
+  const posicao = semAcento(texto).indexOf(busca)
+  if (busca === '' || posicao < 0) {
+    titulo.innerText = texto
+    return titulo
+  }
+  const marcado = criar('mark', 'rounded bg-atencao-fundo px-0.5 text-texto', texto.slice(posicao, posicao + busca.length))
+  titulo.append(texto.slice(0, posicao), marcado, texto.slice(posicao + busca.length))
+  return titulo
+}
+
+// Barra que mostra quantos dias de carência já passaram (ex: 1 de 3 dias).
+function criarProgressoCarencia(talhaoId) {
+  const aplicacao = aplicacaoQueSegura(talhaoId)
+  const total = aplicacao.carencia
+  const passados = total - diasParaColher(talhaoId)
+  const libera = dataDeLiberacao(talhaoId)
+
+  const bloco = criar('div', 'mt-4')
+  bloco.append(criar('p', 'mb-1 text-sm font-semibold text-atencao dark:text-amber-300', `Carência: ${passados} de ${total} dias · libera em ${formatarData(libera)}`))
+  const barra = criar('div', 'h-2 w-full overflow-hidden rounded-full bg-atencao-fundo')
+  // role="progressbar" faz o leitor de tela ler a barra como progresso
+  barra.setAttribute('role', 'progressbar')
+  barra.setAttribute('aria-label', 'Dias de carência que já passaram')
+  barra.setAttribute('aria-valuemin', 0)
+  barra.setAttribute('aria-valuemax', total)
+  barra.setAttribute('aria-valuenow', passados)
+  const preenchido = criar('div', 'h-full rounded-full bg-atencao')
+  preenchido.style.width = `${Math.round((passados / total) * 100)}%`
+  barra.append(preenchido)
+  bloco.append(barra)
+  return bloco
+}
+
+// Do cartão liberado, já escolhe o talhão no formulário de colheita e leva até ele.
+function irParaColheita(talhaoId) {
+  const formulario = document.getElementById('form-colheita')
+  document.getElementById('colheita-talhao').value = talhaoId
+  formulario.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  document.getElementById('caixas').focus({ preventScroll: true })
+  // Borda verde por 2 segundos para a pessoa ver onde o talhão foi escolhido
+  formulario.classList.add('ring-4', 'ring-broto')
+  setTimeout(() => formulario.classList.remove('ring-4', 'ring-broto'), 2000)
+}
+
+// Faixa do topo: qual talhão libera primeiro (considera todos, não só os filtrados).
+function mostrarProximaLiberacao() {
+  const faixa = document.getElementById('talhoes-proxima')
+  const emCarencia = talhoes.filter((t) => diasParaColher(t.id) > 0)
+  if (emCarencia.length === 0) {
+    faixa.innerText = 'Todos os talhões estão liberados para colher.'
+    return
+  }
+  // O que libera mais cedo fica na frente
+  emCarencia.sort((a, b) => diasParaColher(a.id) - diasParaColher(b.id))
+  const proximo = emCarencia[0]
+  const dias = diasParaColher(proximo.id)
+  let quando = `em ${dias} dias`
+  if (dias === 1) {
+    quando = 'amanhã'
+  }
+  faixa.innerText = `Próxima liberação: ${proximo.nome} · ${proximo.cultura}, ${quando} (${formatarData(dataDeLiberacao(proximo.id))}).`
+}
+
+// Atualiza a cor dos botões de situação e o número de talhões em cada um.
+// O número leva em conta o que está digitado na busca.
+function atualizarBotoesSituacao() {
+  const busca = textoBuscado()
+  for (let i = 0; i < botoesSituacao.length; i++) {
+    const botao = botoesSituacao[i]
+    const situacao = botao.getAttribute('data-situacao')
+    const quantos = talhoes.filter((t) => passaNaBusca(t, busca) && passaNaSituacao(t, situacao)).length
+    botao.querySelector('.contagem-situacao').innerText = `(${quantos})`
+
+    const ativo = situacao === situacaoEscolhida
+    botao.setAttribute('aria-pressed', ativo)
+    for (let j = 0; j < classesAtivo.length; j++) {
+      botao.classList.toggle(classesAtivo[j], ativo)
+    }
+    for (let j = 0; j < classesInativo.length; j++) {
+      botao.classList.toggle(classesInativo[j], !ativo)
+    }
+  }
+}
+
+// Monta os cartões só dos talhões que sobraram no filtro.
+function mostrarCartoesDosTalhoes() {
+  const visiveis = talhoesFiltrados()
+  const busca = textoBuscado()
   const area = document.getElementById('lista-talhoes')
   area.innerHTML = ''
-  for (let i = 0; i < talhoes.length; i++) {
-    const t = talhoes[i]
+  for (let i = 0; i < visiveis.length; i++) {
+    const t = visiveis[i]
     const cartao = criar('article', 'rounded-2xl border border-borda bg-white p-6 dark:border-noite-borda dark:bg-noite-card')
-    cartao.append(criar('h3', 'text-2xl font-extrabold', `${t.nome} · ${t.cultura}`))
+    cartao.append(criarTituloComDestaque(`${t.nome} · ${t.cultura}`, busca))
     cartao.append(criar('p', 'mb-3 text-texto-2 dark:text-slate-300', t.area))
     cartao.append(criarSeloCarencia(t.id))
+
+    if (diasParaColher(t.id) > 0) {
+      cartao.append(criarProgressoCarencia(t.id))
+    } else {
+      const botaoColher = criar('button', 'mt-4 flex w-full items-center justify-center gap-2 rounded-xl border-2 border-raiz px-4 py-2 font-semibold text-raiz duration-300 hover:bg-raiz hover:text-white dark:border-broto dark:text-broto', `Colher o ${t.nome}`)
+      botaoColher.type = 'button'
+      botaoColher.addEventListener('click', () => irParaColheita(t.id))
+      cartao.append(botaoColher)
+    }
 
     cartao.append(criar('h4', 'mt-5 mb-2 font-bold', 'O que foi feito aqui'))
     const lista = criar('ul', 'flex flex-col gap-3 border-l-2 border-borda pl-4 dark:border-noite-borda')
@@ -341,6 +549,68 @@ function atualizarTalhoes() {
     cartao.append(lista)
     area.append(cartao)
   }
+
+  // Contador e aviso de lista vazia, para a pessoa saber que o filtro funcionou
+  document.getElementById('talhoes-contador').innerText = `Mostrando ${visiveis.length} de ${talhoes.length} talhões`
+  document.getElementById('talhoes-vazio').classList.toggle('hidden', visiveis.length > 0)
+
+  // O botão Limpar só aparece quando tem algum filtro ligado
+  const temFiltro = textoBuscado() !== '' || situacaoEscolhida !== 'todos' || campoOrdem.value !== 'numero'
+  document.getElementById('btn-limpar-filtros').classList.toggle('hidden', !temFiltro)
+
+  atualizarBotoesSituacao()
+  mostrarProximaLiberacao()
+}
+
+// A lista muda enquanto a pessoa digita (input) ou troca a ordem (change).
+campoBusca.addEventListener('input', mostrarCartoesDosTalhoes)
+campoOrdem.addEventListener('change', mostrarCartoesDosTalhoes)
+
+for (let i = 0; i < botoesSituacao.length; i++) {
+  botoesSituacao[i].addEventListener('click', () => {
+    situacaoEscolhida = botoesSituacao[i].getAttribute('data-situacao')
+    mostrarCartoesDosTalhoes()
+  })
+}
+
+// Sugestões da busca: o nome e a cultura de cada talhão.
+const sugestoes = document.getElementById('sugestoes-talhao')
+for (let i = 0; i < talhoes.length; i++) {
+  const opcaoNome = criar('option')
+  opcaoNome.value = talhoes[i].nome
+  sugestoes.append(opcaoNome)
+  const opcaoCultura = criar('option')
+  opcaoCultura.value = talhoes[i].cultura
+  sugestoes.append(opcaoCultura)
+}
+
+// Volta a busca, a situação e a ordem para o padrão.
+function limparFiltros() {
+  campoBusca.value = ''
+  situacaoEscolhida = 'todos'
+  campoOrdem.value = 'numero'
+  mostrarCartoesDosTalhoes()
+}
+
+// Os dois botões de limpar (o do topo e o da lista vazia) fazem a mesma coisa.
+// Depois o foco volta para a busca, assim dá para pesquisar de novo sem procurar o campo.
+function limparEVoltarParaBusca() {
+  limparFiltros()
+  campoBusca.focus()
+}
+document.getElementById('btn-limpar-filtros').addEventListener('click', limparEVoltarParaBusca)
+document.getElementById('btn-limpar-vazio').addEventListener('click', limparEVoltarParaBusca)
+
+// Usado pelos cartões da tela Início: abre a tela Talhões mostrando só o talhão clicado.
+function abrirTalhao(talhao) {
+  limparFiltros()
+  campoBusca.value = talhao.nome
+  mostrarCartoesDosTalhoes()
+  mostrarSecao('talhoes')
+}
+
+function atualizarTalhoes() {
+  mostrarCartoesDosTalhoes()
 
   // Lista de talhões da colheita: talhão em carência aparece bloqueado.
   const campoColheita = document.getElementById('colheita-talhao')

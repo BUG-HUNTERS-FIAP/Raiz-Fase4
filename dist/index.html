@@ -312,7 +312,7 @@
           <!-- Mensagem de sucesso após envio demonstrativo -->
           <div id="contato-sucesso" class="mb-4 hidden rounded-xl bg-sucesso-fundo p-4" role="status" aria-live="polite">
             <p class="font-semibold text-sucesso" id="contato-sucesso-texto"></p>
-            <p class="mt-1 text-sm text-sucesso">⚠️ Protótipo acadêmico: nenhum dado foi transmitido. Esta é uma demonstração de validação.</p>
+            <p class="mt-1 text-sm text-sucesso">Protótipo acadêmico: nenhum dado foi transmitido. Esta é uma demonstração de validação.</p>
           </div>
           <div class="grid gap-4 sm:grid-cols-2">
 
@@ -417,7 +417,6 @@
                 rows="5"
                 required
                 minlength="20"
-                maxlength="500"
                 placeholder="Escreva sua mensagem (mínimo 20, máximo 500 caracteres)."
                 aria-required="true"
                 aria-describedby="mensagem-erro mensagem-contador"
@@ -425,7 +424,7 @@
               ></textarea>
               <div class="fc-contador-row mt-1">
                 <p id="mensagem-erro" class="hidden text-sm font-semibold text-erro" role="alert" aria-live="assertive"></p>
-                <p id="mensagem-contador" class="text-sm text-texto-2 dark:text-slate-300" aria-live="polite" aria-label="Contador de caracteres da mensagem">
+                <p id="mensagem-contador" class="text-sm text-texto-2 dark:text-slate-300" aria-live="polite">
                   <span id="mensagem-contagem">0</span>/500 caracteres
                 </p>
               </div>

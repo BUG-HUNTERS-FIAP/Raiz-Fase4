@@ -755,7 +755,7 @@ selectLote.addEventListener('change', mostrarProcedencia)
 
 // ---------- 10. Tela Fale Conosco (Fase 4) ----------
 // Validação completa via JavaScript: nome completo, e-mail, mensagem com contador.
-// Nenhum dado é transmitido — protótipo acadêmico.
+// Nenhum dado é transmitido, protótipo acadêmico.
 
 const formContato = document.getElementById('form-contato')
 const campoTelefone = document.getElementById('telefone')
@@ -791,7 +791,6 @@ campoTelefone.addEventListener('blur', function() {
 
 // --- 10a. Funções auxiliares de validação ---
 
-// --- 10a. Funções auxiliares de validação ---
 
 // Exibe ou oculta a mensagem de erro de um campo.
 // Também altera a borda do input/textarea/select para indicar erro ou sucesso.

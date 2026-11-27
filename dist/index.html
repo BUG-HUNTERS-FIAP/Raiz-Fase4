@@ -13,9 +13,10 @@
   <!-- ===================== CABEÇALHO E MENU ===================== -->
   <header class="sticky top-0 z-20 border-b border-borda bg-white/95 dark:border-noite-borda dark:bg-noite/95">
     <div class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
-      <button type="button" data-secao="inicio" class="flex items-center gap-2 text-2xl font-extrabold tracking-tight text-raiz dark:text-broto" aria-label="Raiz, ir para o início">
+      <!-- A logo volta para a página de boas-vindas (o Início do painel continua no menu). -->
+      <a href="./boas-vindas.html" class="flex items-center gap-2 rounded-lg text-2xl font-extrabold tracking-tight text-raiz focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-raiz dark:text-broto" aria-label="Raiz, voltar para as boas-vindas">
         <svg class="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20C4 11.5 10.5 4.6 20.5 3.5C19.5 13.5 13 20 5 20M4.5 20C8.5 16 12.5 13 17 11.2"/></svg> Raiz
-      </button>
+      </a>
 
       <!-- No celular o menu vira uma barra fixa embaixo (como num app). A partir de md (768px) ele fica no topo. -->
       <nav id="menu" aria-label="Menu principal" class="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-borda bg-white dark:border-noite-borda dark:bg-noite md:static md:ml-4 md:flex md:gap-1 md:border-0 md:bg-transparent">

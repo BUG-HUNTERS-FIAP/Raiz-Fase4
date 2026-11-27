@@ -202,7 +202,7 @@ function mostrarSecao(nome) {
   window.scrollTo(0, 0)
 }
 
-// Todo elemento com data-secao (menu, logo e atalhos) abre a seção indicada.
+// Todo elemento com data-secao (menu e atalhos) abre a seção indicada.
 const linksDeSecao = document.querySelectorAll('[data-secao]')
 for (let i = 0; i < linksDeSecao.length; i++) {
   linksDeSecao[i].addEventListener('click', () => {

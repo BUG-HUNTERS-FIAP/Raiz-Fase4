@@ -105,6 +105,22 @@
       </ul>
     </section>
 
+    <!-- ===================== PITCH VÍDEO ===================== -->
+    <!-- O enunciado pede o Pitch Vídeo na primeira página. Este bloco está reservado para o vídeo da Fase 4 (parte 5, Xande).
+         Para colocar o vídeo:
+           1. Troque a div "espaco-video" pelo iframe abaixo, com o ID do vídeo no lugar de ID_DO_VIDEO:
+              <iframe class="aspect-video w-full rounded-xl bg-noite" src="https://www.youtube.com/embed/ID_DO_VIDEO" title="Pitch vídeo do Raiz" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+           2. No link "link-video", troque o href e o texto pelo endereço youtu.be/ID_DO_VIDEO.
+         O iframe fica com loading="lazy" para o player do YouTube só carregar quando a pessoa chegar nesta parte da página. -->
+    <section id="pitch-video" class="mt-10 rounded-2xl border border-borda bg-white p-5 sm:p-6" aria-labelledby="titulo-pitch">
+      <h2 id="titulo-pitch" class="text-2xl font-bold sm:text-3xl">Pitch Vídeo</h2>
+      <p class="mt-2 text-texto-2">Em poucos minutos, veja o Raiz funcionando e as mudanças desta fase.</p>
+      <div id="espaco-video" class="mt-4 flex aspect-video w-full items-center justify-center rounded-xl border-2 border-dashed border-borda bg-areia p-4 text-center text-texto-2">
+        O vídeo da Fase 4 entra aqui.
+      </div>
+      <p class="mt-3 text-sm">Link do vídeo: <a id="link-video" href="#pitch-video" class="font-semibold text-raiz underline underline-offset-4 hover:text-raiz-escuro focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-raiz">em breve</a></p>
+    </section>
+
     <!-- ===================== RODAPÉ: PROCEDÊNCIA ===================== -->
     <!-- No celular o ícone fica acima do título; a partir de sm ele vai para a esquerda. -->
     <section class="mt-10 flex flex-col gap-4 rounded-2xl bg-folha p-6 sm:flex-row sm:items-center sm:gap-8 sm:p-8" aria-labelledby="titulo-procedencia">
@@ -114,7 +130,7 @@
         <p class="mt-3 text-texto-2">O Raiz ajuda a guardar o histórico da lavoura e a mostrar de onde vêm os alimentos.</p>
         <p class="mt-3 text-texto-2">A norma brasileira de rastreabilidade orienta o produtor a identificar os lotes e manter os registros do que aplicou na lavoura.</p>
         <a href="https://sistemasweb.agricultura.gov.br/sislegis/action/detalhaAto.do?chave=1000872877&amp;method=visualizarAtoPortalMapa" target="_blank" rel="noopener" class="mt-4 inline-block rounded-lg py-2 font-semibold text-raiz underline underline-offset-4 hover:text-raiz-escuro focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-raiz">
-          Consultar a norma do MAPA e da Anvisa<svg class="ml-1 inline size-4 align-[-2px]"viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7H17V16"/></svg>
+          Consultar a norma do MAPA e da Anvisa<svg class="ml-1 inline size-4 align-[-2px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7H17V16"/></svg>
           <span class="sr-only">(abre em nova aba)</span>
         </a>
       </div>

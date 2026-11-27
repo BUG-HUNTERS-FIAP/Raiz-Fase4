@@ -181,34 +181,57 @@ function criarSeloCarencia(talhaoId) {
 
 // ---------- 5. Navegação entre as 5 seções ----------
 
-function mostrarSecao(nome) {
+function mostrarSecao(nome, moverFoco) {
   const secoes = document.querySelectorAll('.secao')
   for (let i = 0; i < secoes.length; i++) {
     secoes[i].classList.add('hidden')
   }
-  document.getElementById('secao-' + nome).classList.remove('hidden')
+  const secao = document.getElementById('secao-' + nome)
+  secao.classList.remove('hidden')
 
   // Destaca no menu o botão da seção aberta.
   const botoesMenu = document.querySelectorAll('.botao-menu')
   for (let i = 0; i < botoesMenu.length; i++) {
     if (botoesMenu[i].getAttribute('data-secao') === nome) {
-      botoesMenu[i].classList.add('text-raiz', 'md:bg-folha', 'dark:text-broto', 'dark:md:bg-noite-card')
+      botoesMenu[i].classList.add('text-raiz', 'lg:bg-folha', 'dark:text-broto', 'dark:lg:bg-noite-card')
       botoesMenu[i].setAttribute('aria-current', 'page')
     } else {
-      botoesMenu[i].classList.remove('text-raiz', 'md:bg-folha', 'dark:text-broto', 'dark:md:bg-noite-card')
+      botoesMenu[i].classList.remove('text-raiz', 'lg:bg-folha', 'dark:text-broto', 'dark:lg:bg-noite-card')
       botoesMenu[i].removeAttribute('aria-current')
     }
   }
   window.scrollTo(0, 0)
+
+  // Leva o foco ao título da seção: quem usa teclado continua dali
+  // e o leitor de tela anuncia a nova tela.
+  if (moverFoco) {
+    const titulo = document.getElementById(secao.getAttribute('aria-labelledby'))
+    titulo.setAttribute('tabindex', '-1')
+    titulo.focus({ preventScroll: true })
+  }
 }
 
 // Todo elemento com data-secao (menu e atalhos) abre a seção indicada.
 const linksDeSecao = document.querySelectorAll('[data-secao]')
 for (let i = 0; i < linksDeSecao.length; i++) {
   linksDeSecao[i].addEventListener('click', () => {
-    mostrarSecao(linksDeSecao[i].getAttribute('data-secao'))
+    mostrarSecao(linksDeSecao[i].getAttribute('data-secao'), true)
   })
 }
+
+// Pitch vídeo: o player do YouTube só é baixado quando a pessoa clica para assistir.
+const botaoVideo = document.getElementById('abrir-video')
+botaoVideo.addEventListener('click', () => {
+  const player = document.createElement('iframe')
+  player.className = 'aspect-video w-full rounded-xl bg-noite'
+  player.src = 'https://www.youtube.com/embed/' + botaoVideo.dataset.video + '?autoplay=1'
+  player.title = 'Pitch vídeo do Raiz: navegação pelas telas'
+  player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
+  player.referrerPolicy = 'strict-origin-when-cross-origin'
+  player.allowFullscreen = true
+  botaoVideo.replaceWith(player)
+  player.focus()
+})
 
 // ---------- 6. Tela Início ----------
 
@@ -606,7 +629,7 @@ function abrirTalhao(talhao) {
   limparFiltros()
   campoBusca.value = talhao.nome
   mostrarCartoesDosTalhoes()
-  mostrarSecao('talhoes')
+  mostrarSecao('talhoes', true)
 }
 
 function atualizarTalhoes() {
@@ -688,7 +711,7 @@ formColheita.addEventListener('submit', (evento) => {
 document.getElementById('btn-ver-procedencia').addEventListener('click', () => {
   document.getElementById('select-lote').value = ultimoLote.codigo
   mostrarProcedencia()
-  mostrarSecao('procedencia')
+  mostrarSecao('procedencia', true)
 })
 
 // ---------- 9. Tela Procedência ----------

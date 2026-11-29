@@ -365,6 +365,10 @@
     width: calc(var(--spacing) * 10);
     height: calc(var(--spacing) * 10);
   }
+  .size-11 {
+    width: calc(var(--spacing) * 11);
+    height: calc(var(--spacing) * 11);
+  }
   .size-12 {
     width: calc(var(--spacing) * 12);
     height: calc(var(--spacing) * 12);
@@ -1108,6 +1112,26 @@
     .dark\:lg\:bg-noite-card:where(.dark, .dark *) {
       background-color: var(--color-noite-card);
     }
+  }
+}
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-raiz);
+    outline-offset: 2px;
+  }
+  .dark :focus-visible {
+    outline-color: var(--color-broto);
+  }
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
 }
 @property --tw-rotate-x {

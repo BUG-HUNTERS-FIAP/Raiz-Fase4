@@ -182,6 +182,11 @@ function criarSeloCarencia(talhaoId) {
 // ---------- 5. Navegação entre as 5 seções ----------
 
 function mostrarSecao(nome, moverFoco) {
+  // Guarda a seção no endereço (#talhoes): recarregar e o botão Voltar mantêm a tela.
+  if (moverFoco && location.hash !== '#' + nome) {
+    history.pushState(null, '', '#' + nome)
+  }
+
   const secoes = document.querySelectorAll('.secao')
   for (let i = 0; i < secoes.length; i++) {
     secoes[i].classList.add('hidden')
@@ -682,6 +687,11 @@ const campoDataColheita = document.getElementById('data-colheita')
 campoDataColheita.value = dataParaInput(hoje())
 campoDataColheita.max = dataParaInput(hoje())
 let ultimoLote = null
+const avisoColheita = document.getElementById('colheita-aviso')
+// Trocar de talhão esconde o aviso de carência do talhão anterior.
+document.getElementById('colheita-talhao').addEventListener('change', () => {
+  avisoColheita.classList.add('hidden')
+})
 
 formColheita.addEventListener('submit', (evento) => {
   evento.preventDefault()
@@ -690,9 +700,11 @@ formColheita.addEventListener('submit', (evento) => {
   // Segurança alimentar: não deixa gerar lote de talhão em carência.
   const dias = diasParaColher(talhao.id)
   if (dias > 0) {
-    alert(`O ${talhao.nome} está em carência. Pode colher em ${dias} dias.`)
+    avisoColheita.innerText = `O ${talhao.nome} está em carência. Pode colher em ${dias} dias.`
+    avisoColheita.classList.remove('hidden')
     return
   }
+  avisoColheita.classList.add('hidden')
 
   const data = lerDataDoInput(campoDataColheita.value)
   const caixas = Number(document.getElementById('caixas').value)
@@ -1070,8 +1082,16 @@ formContato.addEventListener('submit', function(evento) {
 // ---------- 11. Modo escuro (igual ao exemplo da apostila) ----------
 
 const htmlElement = document.querySelector('html')
-document.getElementById('btn-tema').addEventListener('click', () => {
-  htmlElement.classList.toggle('dark')
+const botaoTema = document.getElementById('btn-tema')
+botaoTema.setAttribute('aria-pressed', String(htmlElement.classList.contains('dark')))
+botaoTema.addEventListener('click', () => {
+  const escuro = htmlElement.classList.toggle('dark')
+  // aria-pressed diz ao leitor de tela se o modo escuro está ligado.
+  botaoTema.setAttribute('aria-pressed', String(escuro))
+  // Lembra a escolha para a próxima visita (try: alguns navegadores bloqueiam o localStorage).
+  try {
+    localStorage.setItem('raiz-tema', escuro ? 'escuro' : 'claro')
+  } catch (e) {}
 })
 
 // ---------- 12. Início ----------
@@ -1087,4 +1107,23 @@ const diasDaSemana = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira'
 document.getElementById('data-hoje').innerText = `${diasDaSemana[hoje().getDay()]}, ${formatarData(hoje())}`
 
 atualizarTudo()
-mostrarSecao('inicio')
+
+// Abre a seção que estiver no endereço (ex.: #talhoes) ou o Início.
+function secaoDoEndereco() {
+  const nome = location.hash.slice(1)
+  if (nome && document.getElementById('secao-' + nome)) {
+    return nome
+  }
+  return null
+}
+mostrarSecao(secaoDoEndereco() || 'inicio')
+
+// Botões Voltar e Avançar do navegador.
+window.addEventListener('popstate', () => {
+  const nome = secaoDoEndereco()
+  if (nome) {
+    mostrarSecao(nome, true)
+  } else if (location.hash === '') {
+    mostrarSecao('inicio', true)
+  }
+})

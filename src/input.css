@@ -32,3 +32,29 @@
   --color-terra: #8a5a2b;        /* ilustrações */
   --color-broto: #7bc489;        /* detalhes no escuro */
 }
+
+/* Contorno de foco: verde da marca, grosso o bastante para ver em qualquer fundo.
+   Aparece só para quem navega pelo teclado (:focus-visible). */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-raiz);
+    outline-offset: 2px;
+  }
+  .dark :focus-visible {
+    outline-color: var(--color-broto);
+  }
+  /* Títulos recebem foco pelo JS ao trocar de seção: o leitor de tela anuncia, sem desenhar contorno. */
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+}
+
+/* Quem pediu ao sistema para reduzir movimento não vê transições. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

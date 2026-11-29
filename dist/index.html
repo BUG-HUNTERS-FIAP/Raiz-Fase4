@@ -10,6 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="./css/styles.css">
+  <!-- Aplica o tema salvo antes de desenhar a página (evita piscar claro antes do escuro). -->
+  <script>try { if (localStorage.getItem('raiz-tema') === 'escuro') document.documentElement.classList.add('dark') } catch (e) {}</script>
 </head>
 <body class="bg-areia font-inter text-texto antialiased dark:bg-noite dark:text-slate-100">
 
@@ -20,7 +22,7 @@
   <header class="sticky top-0 z-20 border-b border-borda bg-white/95 dark:border-noite-borda dark:bg-noite/95">
     <div class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
       <!-- A logo volta para a página de boas-vindas (o Início do painel continua no menu). -->
-      <a href="./boas-vindas.html" class="flex items-center gap-2 rounded-lg text-2xl font-extrabold tracking-tight text-raiz focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-raiz dark:text-broto" aria-label="Raiz, voltar para as boas-vindas">
+      <a href="./boas-vindas.html" class="flex min-h-11 items-center gap-2 rounded-lg text-2xl font-extrabold tracking-tight text-raiz focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-raiz dark:text-broto" aria-label="Raiz, voltar para as boas-vindas">
         <svg class="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20C4 11.5 10.5 4.6 20.5 3.5C19.5 13.5 13 20 5 20M4.5 20C8.5 16 12.5 13 17 11.2"/></svg> Raiz
       </a>
 
@@ -34,7 +36,7 @@
       </nav>
 
       <!-- Botão do modo escuro: igual ao exemplo da apostila (classList.toggle('dark') no <html>) -->
-      <button type="button" id="btn-tema" class="ml-auto rounded-xl border border-borda p-2 text-texto-2 duration-300 hover:border-raiz hover:text-raiz dark:border-noite-borda dark:text-slate-300" aria-label="Alternar modo escuro">
+      <button type="button" id="btn-tema" aria-pressed="false" class="ml-auto flex size-11 items-center justify-center rounded-xl border border-borda text-texto-2 duration-300 hover:border-raiz hover:text-raiz dark:border-noite-borda dark:text-slate-300" aria-label="Modo escuro">
         <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5C19.3 15.1 18 15.4 16.6 15.4C11.9 15.4 8.1 11.6 8.1 6.9C8.1 5.5 8.4 4.2 9 3C5.5 4.3 3 7.7 3 11.6C3 16.8 7.2 21 12.4 21C16.3 21 19.7 18.5 21 15Z"/></svg>
       </button>
     </div>
@@ -239,6 +241,8 @@
           <input type="number" id="caixas" required min="1" max="999" value="120" class="mb-4 w-full rounded-xl border border-borda bg-white px-4 py-3 user-invalid:border-erro dark:border-noite-borda dark:bg-noite">
           <label for="data-colheita" class="mb-1 block font-semibold">Data da colheita</label>
           <input type="date" id="data-colheita" required class="mb-6 w-full rounded-xl border border-borda bg-white px-4 py-3 user-invalid:border-erro dark:border-noite-borda dark:bg-noite">
+          <!-- Aviso de carência: aparece aqui no formulário (antes era um alert do navegador). -->
+          <p id="colheita-aviso" class="mb-4 hidden rounded-xl bg-atencao-fundo p-4 font-semibold text-atencao" role="alert"></p>
           <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-raiz px-5 py-3 font-semibold text-white duration-300 hover:bg-raiz-escuro"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3H9.5V9.5H3ZM14.5 3H21V9.5H14.5ZM3 14.5H9.5V21H3ZM14.5 14.5H17M21 14.5V18M14.5 18V21H18M21 21H21.01"/></svg> Gerar lote e etiqueta</button>
         </form>
 

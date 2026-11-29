@@ -10,9 +10,11 @@
   <title>Raiz · Boas-vindas</title>
   <meta name="description" content="Raiz: caderno de campo digital para a agricultura familiar. Organize os registros da lavoura e mostre de onde vêm os seus alimentos.">
   <link rel="icon" href="./images/raiz-folha.svg">
-  <!-- A fonte Inter vem do Google Fonts (import no CSS). Abrir a conexão antes adianta o carregamento do texto. -->
+  <!-- A fonte Inter vem do Google Fonts por <link> aqui no head (e não por @import no CSS):
+       o navegador começa a baixar a fonte junto com o CSS, sem esperar. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body class="bg-areia font-inter text-texto antialiased">

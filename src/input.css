@@ -2,8 +2,8 @@
    O Tailwind lê este arquivo e as classes usadas no HTML e no JS e gera
    o dist/css/styles.css. Para gerar: npm run build */
 
-/* Fonte Inter do Google Fonts, importada como na apostila */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+/* A fonte Inter vem por <link> no <head> de cada página (index.html e boas-vindas.html).
+   Antes ela vinha por @import aqui, e o navegador só descobria a fonte depois de baixar o CSS. */
 @import "tailwindcss";
 
 /* Modo escuro controlado pelo botão (classe .dark no <html>) */

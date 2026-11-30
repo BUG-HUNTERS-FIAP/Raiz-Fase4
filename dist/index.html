@@ -6,35 +6,43 @@
   <title>Raiz · Caderno de campo digital</title>
   <meta name="description" content="Raiz: caderno de campo digital para a agricultura familiar. Protótipo das telas, PBL Fase 4 FIAP.">
   <link rel="icon" href="./images/raiz-folha.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="./css/styles.css">
+  <!-- Aplica o tema salvo antes de desenhar a página (evita piscar claro antes do escuro). -->
+  <script>try { if (localStorage.getItem('raiz-tema') === 'escuro') document.documentElement.classList.add('dark') } catch (e) {}</script>
 </head>
 <body class="bg-areia font-inter text-texto antialiased dark:bg-noite dark:text-slate-100">
+
+  <!-- Atalho para quem usa teclado: aparece só ao receber foco (primeiro Tab). -->
+  <a href="#conteudo" class="sr-only rounded-xl bg-raiz px-4 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-30">Pular para o conteúdo</a>
 
   <!-- ===================== CABEÇALHO E MENU ===================== -->
   <header class="sticky top-0 z-20 border-b border-borda bg-white/95 dark:border-noite-borda dark:bg-noite/95">
     <div class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
       <!-- A logo volta para a página de boas-vindas (o Início do painel continua no menu). -->
-      <a href="./boas-vindas.html" class="flex items-center gap-2 rounded-lg text-2xl font-extrabold tracking-tight text-raiz focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-raiz dark:text-broto" aria-label="Raiz, voltar para as boas-vindas">
+      <a href="./boas-vindas.html" class="flex min-h-11 items-center gap-2 rounded-lg text-2xl font-extrabold tracking-tight text-raiz focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-raiz dark:text-broto" aria-label="Raiz, voltar para as boas-vindas">
         <svg class="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20C4 11.5 10.5 4.6 20.5 3.5C19.5 13.5 13 20 5 20M4.5 20C8.5 16 12.5 13 17 11.2"/></svg> Raiz
       </a>
 
       <!-- No celular o menu vira uma barra fixa embaixo (como num app). A partir de md (768px) ele fica no topo. -->
-      <nav id="menu" aria-label="Menu principal" class="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-borda bg-white dark:border-noite-borda dark:bg-noite md:static md:ml-4 md:flex md:gap-1 md:border-0 md:bg-transparent">
-        <button type="button" data-secao="inicio" class="botao-menu flex flex-col items-center gap-1 py-2 text-xs font-semibold text-texto-2 duration-300 hover:text-raiz dark:text-slate-300 md:flex-row md:gap-2 md:rounded-xl md:px-3 md:text-sm"><svg class="size-6 md:size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11L12 3.5L20.5 11M5.5 9.5V20.5H18.5V9.5M10 20.5V14.5H14V20.5"/></svg>Início</button>
-        <button type="button" data-secao="registrar" class="botao-menu flex flex-col items-center gap-1 py-2 text-xs font-semibold text-texto-2 duration-300 hover:text-raiz dark:text-slate-300 md:flex-row md:gap-2 md:rounded-xl md:px-3 md:text-sm"><svg class="size-6 md:size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5C10.3 2.5 9 3.8 9 5.5V11.5C9 13.2 10.3 14.5 12 14.5C13.7 14.5 15 13.2 15 11.5V5.5C15 3.8 13.7 2.5 12 2.5ZM5 10.5C5 14.4 8.1 17.5 12 17.5C15.9 17.5 19 14.4 19 10.5M12 17.5V21.5M8.5 21.5H15.5"/></svg>Registrar</button>
-        <button type="button" data-secao="talhoes" class="botao-menu flex flex-col items-center gap-1 py-2 text-xs font-semibold text-texto-2 duration-300 hover:text-raiz dark:text-slate-300 md:flex-row md:gap-2 md:rounded-xl md:px-3 md:text-sm"><svg class="size-6 md:size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20C4 11.5 10.5 4.6 20.5 3.5C19.5 13.5 13 20 5 20M4.5 20C8.5 16 12.5 13 17 11.2"/></svg>Talhões</button>
-        <button type="button" data-secao="procedencia" class="botao-menu flex flex-col items-center gap-1 py-2 text-xs font-semibold text-texto-2 duration-300 hover:text-raiz dark:text-slate-300 md:flex-row md:gap-2 md:rounded-xl md:px-3 md:text-sm"><svg class="size-6 md:size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3H9.5V9.5H3ZM14.5 3H21V9.5H14.5ZM3 14.5H9.5V21H3ZM14.5 14.5H17M21 14.5V18M14.5 18V21H18M21 21H21.01"/></svg>Procedência</button>
-        <button type="button" data-secao="contato" class="botao-menu flex flex-col items-center gap-1 py-2 text-xs font-semibold text-texto-2 duration-300 hover:text-raiz dark:text-slate-300 md:flex-row md:gap-2 md:rounded-xl md:px-3 md:text-sm"><svg class="size-6 md:size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5C9.8 3.5 8 5.3 8 7.5C8 9.7 9.8 11.5 12 11.5C14.2 11.5 16 9.7 16 7.5C16 5.3 14.2 3.5 12 3.5ZM4.5 20.5C4.5 16.4 7.9 13.5 12 13.5C16.1 13.5 19.5 16.4 19.5 20.5"/></svg>Fale Conosco</button>
+      <nav id="menu" aria-label="Menu principal" class="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-borda bg-white dark:border-noite-borda dark:bg-noite lg:static lg:ml-4 lg:flex lg:gap-1 lg:border-0 lg:bg-transparent">
+        <button type="button" data-secao="inicio" class="botao-menu flex lg:whitespace-nowrap flex-col items-center gap-1 py-2 text-xs font-semibold text-texto-2 duration-300 hover:text-raiz dark:text-slate-300 lg:flex-row lg:gap-2 lg:rounded-xl lg:px-3 lg:text-sm"><svg class="size-6 lg:size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11L12 3.5L20.5 11M5.5 9.5V20.5H18.5V9.5M10 20.5V14.5H14V20.5"/></svg>Início</button>
+        <button type="button" data-secao="registrar" class="botao-menu flex lg:whitespace-nowrap flex-col items-center gap-1 py-2 text-xs font-semibold text-texto-2 duration-300 hover:text-raiz dark:text-slate-300 lg:flex-row lg:gap-2 lg:rounded-xl lg:px-3 lg:text-sm"><svg class="size-6 lg:size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5C10.3 2.5 9 3.8 9 5.5V11.5C9 13.2 10.3 14.5 12 14.5C13.7 14.5 15 13.2 15 11.5V5.5C15 3.8 13.7 2.5 12 2.5ZM5 10.5C5 14.4 8.1 17.5 12 17.5C15.9 17.5 19 14.4 19 10.5M12 17.5V21.5M8.5 21.5H15.5"/></svg>Registrar</button>
+        <button type="button" data-secao="talhoes" class="botao-menu flex lg:whitespace-nowrap flex-col items-center gap-1 py-2 text-xs font-semibold text-texto-2 duration-300 hover:text-raiz dark:text-slate-300 lg:flex-row lg:gap-2 lg:rounded-xl lg:px-3 lg:text-sm"><svg class="size-6 lg:size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20C4 11.5 10.5 4.6 20.5 3.5C19.5 13.5 13 20 5 20M4.5 20C8.5 16 12.5 13 17 11.2"/></svg>Talhões</button>
+        <button type="button" data-secao="procedencia" class="botao-menu flex lg:whitespace-nowrap flex-col items-center gap-1 py-2 text-xs font-semibold text-texto-2 duration-300 hover:text-raiz dark:text-slate-300 lg:flex-row lg:gap-2 lg:rounded-xl lg:px-3 lg:text-sm"><svg class="size-6 lg:size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3H9.5V9.5H3ZM14.5 3H21V9.5H14.5ZM3 14.5H9.5V21H3ZM14.5 14.5H17M21 14.5V18M14.5 18V21H18M21 21H21.01"/></svg>Procedência</button>
+        <button type="button" data-secao="contato" class="botao-menu flex lg:whitespace-nowrap flex-col items-center gap-1 py-2 text-xs font-semibold text-texto-2 duration-300 hover:text-raiz dark:text-slate-300 lg:flex-row lg:gap-2 lg:rounded-xl lg:px-3 lg:text-sm"><svg class="size-6 lg:size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5C9.8 3.5 8 5.3 8 7.5C8 9.7 9.8 11.5 12 11.5C14.2 11.5 16 9.7 16 7.5C16 5.3 14.2 3.5 12 3.5ZM4.5 20.5C4.5 16.4 7.9 13.5 12 13.5C16.1 13.5 19.5 16.4 19.5 20.5"/></svg>Fale Conosco</button>
       </nav>
 
       <!-- Botão do modo escuro: igual ao exemplo da apostila (classList.toggle('dark') no <html>) -->
-      <button type="button" id="btn-tema" class="ml-auto rounded-xl border border-borda p-2 text-texto-2 duration-300 hover:border-raiz hover:text-raiz dark:border-noite-borda dark:text-slate-300" aria-label="Alternar modo escuro">
+      <button type="button" id="btn-tema" aria-pressed="false" class="ml-auto flex size-11 items-center justify-center rounded-xl border border-borda text-texto-2 duration-300 hover:border-raiz hover:text-raiz dark:border-noite-borda dark:text-slate-300" aria-label="Modo escuro">
         <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5C19.3 15.1 18 15.4 16.6 15.4C11.9 15.4 8.1 11.6 8.1 6.9C8.1 5.5 8.4 4.2 9 3C5.5 4.3 3 7.7 3 11.6C3 16.8 7.2 21 12.4 21C16.3 21 19.7 18.5 21 15Z"/></svg>
       </button>
     </div>
   </header>
 
-  <main class="mx-auto max-w-6xl px-4 py-8 pb-28 md:pb-12">
+  <main id="conteudo" tabindex="-1" class="mx-auto max-w-6xl outline-none px-4 py-8 pb-28 lg:pb-12">
 
     <!-- ===================== 1. INÍCIO (HOME) ===================== -->
     <section id="secao-inicio" class="secao" aria-labelledby="titulo-inicio">
@@ -70,7 +78,7 @@
               <p class="text-sm text-texto-2 dark:text-slate-300">lotes</p>
             </div>
             <div class="rounded-2xl border border-borda bg-white p-4 text-center dark:border-noite-borda dark:bg-noite-card">
-              <p id="total-carencia" class="text-3xl font-extrabold text-atencao">0</p>
+              <p id="total-carencia" class="text-3xl font-extrabold text-atencao dark:text-amber-300">0</p>
               <p class="text-sm text-texto-2 dark:text-slate-300">em carência</p>
             </div>
           </div>
@@ -91,9 +99,14 @@
             <h2 class="flex items-center gap-2 text-xl font-bold"><svg class="size-6 text-raiz dark:text-broto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3C7 3 3 7 3 12C3 17 7 21 12 21C17 21 21 17 21 12C21 7 17 3 12 3ZM10 8.5V15.5L15.5 12Z"/></svg> Pitch vídeo</h2>
             <p class="mb-3 text-sm text-texto-2 dark:text-slate-300">A navegação por todas as telas do Raiz.</p>
             <!-- PITCH VÍDEO: vídeo de navegação publicado no YouTube (ID I5J52yaLe0c).
-                 Para trocar o vídeo, mude o ID no src do iframe e no href do link abaixo.
-                 O referrerpolicy é o mesmo do código de incorporação do YouTube: sem ele o player pode recusar a página. -->
-            <iframe class="aspect-video w-full rounded-xl bg-noite" src="https://www.youtube.com/embed/I5J52yaLe0c" title="Pitch vídeo do Raiz: navegação pelas telas" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                 A página mostra só a capa; o player do YouTube entra no clique (app.js, "Pitch vídeo").
+                 Para trocar o vídeo, mude o ID no data-video, na capa (img) e no href do link abaixo. -->
+            <button type="button" id="abrir-video" data-video="I5J52yaLe0c" class="group relative block aspect-video w-full overflow-hidden rounded-xl bg-noite focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-raiz" aria-label="Assistir ao pitch vídeo do Raiz">
+              <img src="https://i.ytimg.com/vi/I5J52yaLe0c/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" class="size-full object-cover opacity-90 duration-300 group-hover:opacity-100">
+              <span class="absolute inset-0 m-auto flex size-16 items-center justify-center rounded-full bg-raiz text-white shadow-lg duration-300 group-hover:bg-raiz-escuro" aria-hidden="true">
+                <svg class="ml-1 size-8" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5V18.5L18.5 12Z"/></svg>
+              </span>
+            </button>
             <p class="mt-3 text-sm">Link do vídeo: <a id="link-video" href="https://youtu.be/I5J52yaLe0c" target="_blank" rel="noopener" class="font-semibold text-raiz underline dark:text-broto">youtu.be/I5J52yaLe0c</a></p>
           </div>
           <div class="rounded-2xl bg-folha p-5 dark:bg-noite-card">
@@ -127,13 +140,13 @@
         <form id="form-registro" class="rounded-2xl border border-borda bg-white p-6 dark:border-noite-borda dark:bg-noite-card lg:col-span-3">
           <div class="grid gap-4 sm:grid-cols-2">
             <div class="sm:col-span-2">
-              <label for="produto" class="mb-1 block font-semibold">O que você aplicou <span class="text-erro">*</span></label>
+              <label for="produto" class="mb-1 block font-semibold">O que você aplicou <span class="text-erro dark:text-red-300">*</span></label>
               <select id="produto" required class="w-full rounded-xl border border-borda bg-white px-4 py-3 user-invalid:border-erro dark:border-noite-borda dark:bg-noite">
                 <option value="">Escolha o produto</option>
               </select>
             </div>
             <div>
-              <label for="quantidade" class="mb-1 block font-semibold">Quanto <span class="text-erro">*</span></label>
+              <label for="quantidade" class="mb-1 block font-semibold">Quanto <span class="text-erro dark:text-red-300">*</span></label>
               <input type="number" id="quantidade" required min="0.1" max="10000" step="0.1" class="w-full rounded-xl border border-borda bg-white px-4 py-3 user-invalid:border-erro dark:border-noite-borda dark:bg-noite">
             </div>
             <div>
@@ -146,13 +159,13 @@
               </select>
             </div>
             <div>
-              <label for="talhao" class="mb-1 block font-semibold">Onde <span class="text-erro">*</span></label>
+              <label for="talhao" class="mb-1 block font-semibold">Onde <span class="text-erro dark:text-red-300">*</span></label>
               <select id="talhao" required class="w-full rounded-xl border border-borda bg-white px-4 py-3 user-invalid:border-erro dark:border-noite-borda dark:bg-noite">
                 <option value="">Escolha o talhão</option>
               </select>
             </div>
             <div>
-              <label for="data-aplicacao" class="mb-1 block font-semibold">Quando <span class="text-erro">*</span></label>
+              <label for="data-aplicacao" class="mb-1 block font-semibold">Quando <span class="text-erro dark:text-red-300">*</span></label>
               <input type="date" id="data-aplicacao" required class="w-full rounded-xl border border-borda bg-white px-4 py-3 user-invalid:border-erro dark:border-noite-borda dark:bg-noite">
             </div>
             <div class="sm:col-span-2">
@@ -228,6 +241,8 @@
           <input type="number" id="caixas" required min="1" max="999" value="120" class="mb-4 w-full rounded-xl border border-borda bg-white px-4 py-3 user-invalid:border-erro dark:border-noite-borda dark:bg-noite">
           <label for="data-colheita" class="mb-1 block font-semibold">Data da colheita</label>
           <input type="date" id="data-colheita" required class="mb-6 w-full rounded-xl border border-borda bg-white px-4 py-3 user-invalid:border-erro dark:border-noite-borda dark:bg-noite">
+          <!-- Aviso de carência: aparece aqui no formulário (antes era um alert do navegador). -->
+          <p id="colheita-aviso" class="mb-4 hidden rounded-xl bg-atencao-fundo p-4 font-semibold text-atencao" role="alert"></p>
           <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-raiz px-5 py-3 font-semibold text-white duration-300 hover:bg-raiz-escuro"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3H9.5V9.5H3ZM14.5 3H21V9.5H14.5ZM3 14.5H9.5V21H3ZM14.5 14.5H17M21 14.5V18M14.5 18V21H18M21 21H21.01"/></svg> Gerar lote e etiqueta</button>
         </form>
 
@@ -304,7 +319,7 @@
     <!-- ===================== 5. FALE CONOSCO ===================== -->
     <section id="secao-contato" class="secao hidden" aria-labelledby="titulo-contato">
       <h2 id="titulo-contato" class="text-3xl font-extrabold tracking-tight">Fale Conosco</h2>
-      <p class="mb-6 text-texto-2 dark:text-slate-300">Dúvida, sugestão ou interesse em testar o Raiz. Os campos com <span class="text-erro">*</span> são obrigatórios.</p>
+      <p class="mb-6 text-texto-2 dark:text-slate-300">Dúvida, sugestão ou interesse em testar o Raiz. Os campos com <span class="text-erro dark:text-red-300">*</span> são obrigatórios.</p>
 
       <div class="grid gap-6 lg:grid-cols-3">
         <!-- Validação aprimorada via JavaScript (Fase 4): nome completo, e-mail, mensagem com contador. -->
@@ -318,7 +333,7 @@
 
             <!-- Campo: Nome completo -->
             <div>
-              <label for="nome" class="mb-1 block font-semibold">Nome completo <span class="text-erro">*</span></label>
+              <label for="nome" class="mb-1 block font-semibold">Nome completo <span class="text-erro dark:text-red-300">*</span></label>
               <input
                 type="text"
                 id="nome"
@@ -331,12 +346,12 @@
                 aria-describedby="nome-erro"
                 class="fc-campo w-full rounded-xl border border-borda bg-white px-4 py-3 dark:border-noite-borda dark:bg-noite"
               >
-              <p id="nome-erro" class="mt-1 hidden text-sm font-semibold text-erro" role="alert" aria-live="assertive"></p>
+              <p id="nome-erro" class="mt-1 hidden text-sm font-semibold text-erro dark:text-red-300" role="alert" aria-live="assertive"></p>
             </div>
 
             <!-- Campo: E-mail -->
             <div>
-              <label for="email" class="mb-1 block font-semibold">E-mail <span class="text-erro">*</span></label>
+              <label for="email" class="mb-1 block font-semibold">E-mail <span class="text-erro dark:text-red-300">*</span></label>
               <input
                 type="email"
                 id="email"
@@ -349,7 +364,7 @@
                 aria-describedby="email-erro"
                 class="fc-campo w-full rounded-xl border border-borda bg-white px-4 py-3 dark:border-noite-borda dark:bg-noite"
               >
-              <p id="email-erro" class="mt-1 hidden text-sm font-semibold text-erro" role="alert" aria-live="assertive"></p>
+              <p id="email-erro" class="mt-1 hidden text-sm font-semibold text-erro dark:text-red-300" role="alert" aria-live="assertive"></p>
             </div>
 
             <!-- Campo: Celular (opcional) -->
@@ -367,12 +382,12 @@
                 aria-describedby="telefone-erro"
                 class="fc-campo w-full rounded-xl border border-borda bg-white px-4 py-3 dark:border-noite-borda dark:bg-noite"
               >
-              <p id="telefone-erro" class="mt-1 hidden text-sm font-semibold text-erro" role="alert" aria-live="assertive"></p>
+              <p id="telefone-erro" class="mt-1 hidden text-sm font-semibold text-erro dark:text-red-300" role="alert" aria-live="assertive"></p>
             </div>
 
             <!-- Campo: Perfil -->
             <div>
-              <label for="perfil" class="mb-1 block font-semibold">Você é <span class="text-erro">*</span></label>
+              <label for="perfil" class="mb-1 block font-semibold">Você é <span class="text-erro dark:text-red-300">*</span></label>
               <select
                 id="perfil"
                 name="perfil"
@@ -388,12 +403,12 @@
                 <option>Técnico ou agrônomo</option>
                 <option>Outro</option>
               </select>
-              <p id="perfil-erro" class="mt-1 hidden text-sm font-semibold text-erro" role="alert" aria-live="assertive"></p>
+              <p id="perfil-erro" class="mt-1 hidden text-sm font-semibold text-erro dark:text-red-300" role="alert" aria-live="assertive"></p>
             </div>
 
             <!-- Campo: Assunto -->
             <fieldset class="sm:col-span-2">
-              <legend class="mb-2 font-semibold">Assunto <span class="text-erro">*</span></legend>
+              <legend class="mb-2 font-semibold">Assunto <span class="text-erro dark:text-red-300">*</span></legend>
               <div class="flex flex-wrap gap-6">
                 <label class="fc-label-radio flex items-center gap-2">
                   <input type="radio" name="assunto" value="Dúvida" class="size-4 accent-raiz"> Dúvida
@@ -405,12 +420,12 @@
                   <input type="radio" name="assunto" value="Quero testar" id="assunto-testar" class="size-4 accent-raiz"> Quero testar o Raiz
                 </label>
               </div>
-              <p id="assunto-erro" class="mt-1 hidden text-sm font-semibold text-erro" role="alert" aria-live="assertive"></p>
+              <p id="assunto-erro" class="mt-1 hidden text-sm font-semibold text-erro dark:text-red-300" role="alert" aria-live="assertive"></p>
             </fieldset>
 
             <!-- Campo: Mensagem com contador de caracteres -->
             <div class="sm:col-span-2">
-              <label for="mensagem" class="mb-1 block font-semibold">Mensagem <span class="text-erro">*</span> <span class="text-sm font-normal text-texto-2">(mín. 20, máx. 500 caracteres)</span></label>
+              <label for="mensagem" class="mb-1 block font-semibold">Mensagem <span class="text-erro dark:text-red-300">*</span> <span class="text-sm font-normal text-texto-2 dark:text-slate-300">(mín. 20, máx. 500 caracteres)</span></label>
               <textarea
                 id="mensagem"
                 name="mensagem"
@@ -423,8 +438,13 @@
                 class="fc-campo w-full rounded-xl border border-borda bg-white px-4 py-3 dark:border-noite-borda dark:bg-noite"
               ></textarea>
               <div class="fc-contador-row mt-1">
+<<<<<<< HEAD
                 <p id="mensagem-erro" class="hidden text-sm font-semibold text-erro" role="alert" aria-live="assertive"></p>
                 <p id="mensagem-contador" class="text-sm text-texto-2 dark:text-slate-300" aria-live="polite">
+=======
+                <p id="mensagem-erro" class="hidden text-sm font-semibold text-erro dark:text-red-300" role="alert" aria-live="assertive"></p>
+                <p id="mensagem-contador" class="text-sm text-texto-2 dark:text-slate-300" aria-live="polite" aria-label="Contador de caracteres da mensagem">
+>>>>>>> origin/parte-4-ajustes
                   <span id="mensagem-contagem">0</span>/500 caracteres
                 </p>
               </div>
@@ -442,9 +462,9 @@
                   aria-describedby="aceite-erro"
                   class="mt-1 size-4 accent-raiz"
                 >
-                <span>Concordo que meus dados sejam usados só para responder este contato. <span class="text-erro">*</span></span>
+                <span>Concordo que meus dados sejam usados só para responder este contato. <span class="text-erro dark:text-red-300">*</span></span>
               </label>
-              <p id="aceite-erro" class="mt-1 hidden text-sm font-semibold text-erro" role="alert" aria-live="assertive"></p>
+              <p id="aceite-erro" class="mt-1 hidden text-sm font-semibold text-erro dark:text-red-300" role="alert" aria-live="assertive"></p>
             </div>
 
           </div>
@@ -475,7 +495,7 @@
     </section>
   </main>
 
-  <footer class="mx-auto max-w-6xl px-4 pb-24 text-sm text-texto-2 dark:text-slate-400 md:pb-8">
+  <footer class="mx-auto max-w-6xl px-4 pb-24 text-sm text-texto-2 dark:text-slate-400 lg:pb-8">
     Raiz · caderno de campo digital · protótipo acadêmico FIAP · PBL Fase 4 · 2026. Nomes, lugares e números são dados de demonstração.
   </footer>
 

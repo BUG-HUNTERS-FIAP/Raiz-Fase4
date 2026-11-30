@@ -181,34 +181,62 @@ function criarSeloCarencia(talhaoId) {
 
 // ---------- 5. Navegação entre as 5 seções ----------
 
-function mostrarSecao(nome) {
+function mostrarSecao(nome, moverFoco) {
+  // Guarda a seção no endereço (#talhoes): recarregar e o botão Voltar mantêm a tela.
+  if (moverFoco && location.hash !== '#' + nome) {
+    history.pushState(null, '', '#' + nome)
+  }
+
   const secoes = document.querySelectorAll('.secao')
   for (let i = 0; i < secoes.length; i++) {
     secoes[i].classList.add('hidden')
   }
-  document.getElementById('secao-' + nome).classList.remove('hidden')
+  const secao = document.getElementById('secao-' + nome)
+  secao.classList.remove('hidden')
 
   // Destaca no menu o botão da seção aberta.
   const botoesMenu = document.querySelectorAll('.botao-menu')
   for (let i = 0; i < botoesMenu.length; i++) {
     if (botoesMenu[i].getAttribute('data-secao') === nome) {
-      botoesMenu[i].classList.add('text-raiz', 'md:bg-folha', 'dark:text-broto', 'dark:md:bg-noite-card')
+      botoesMenu[i].classList.add('text-raiz', 'lg:bg-folha', 'dark:text-broto', 'dark:lg:bg-noite-card')
       botoesMenu[i].setAttribute('aria-current', 'page')
     } else {
-      botoesMenu[i].classList.remove('text-raiz', 'md:bg-folha', 'dark:text-broto', 'dark:md:bg-noite-card')
+      botoesMenu[i].classList.remove('text-raiz', 'lg:bg-folha', 'dark:text-broto', 'dark:lg:bg-noite-card')
       botoesMenu[i].removeAttribute('aria-current')
     }
   }
   window.scrollTo(0, 0)
+
+  // Leva o foco ao título da seção: quem usa teclado continua dali
+  // e o leitor de tela anuncia a nova tela.
+  if (moverFoco) {
+    const titulo = document.getElementById(secao.getAttribute('aria-labelledby'))
+    titulo.setAttribute('tabindex', '-1')
+    titulo.focus({ preventScroll: true })
+  }
 }
 
 // Todo elemento com data-secao (menu e atalhos) abre a seção indicada.
 const linksDeSecao = document.querySelectorAll('[data-secao]')
 for (let i = 0; i < linksDeSecao.length; i++) {
   linksDeSecao[i].addEventListener('click', () => {
-    mostrarSecao(linksDeSecao[i].getAttribute('data-secao'))
+    mostrarSecao(linksDeSecao[i].getAttribute('data-secao'), true)
   })
 }
+
+// Pitch vídeo: o player do YouTube só é baixado quando a pessoa clica para assistir.
+const botaoVideo = document.getElementById('abrir-video')
+botaoVideo.addEventListener('click', () => {
+  const player = document.createElement('iframe')
+  player.className = 'aspect-video w-full rounded-xl bg-noite'
+  player.src = 'https://www.youtube.com/embed/' + botaoVideo.dataset.video + '?autoplay=1'
+  player.title = 'Pitch vídeo do Raiz: navegação pelas telas'
+  player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
+  player.referrerPolicy = 'strict-origin-when-cross-origin'
+  player.allowFullscreen = true
+  botaoVideo.replaceWith(player)
+  player.focus()
+})
 
 // ---------- 6. Tela Início ----------
 
@@ -606,7 +634,7 @@ function abrirTalhao(talhao) {
   limparFiltros()
   campoBusca.value = talhao.nome
   mostrarCartoesDosTalhoes()
-  mostrarSecao('talhoes')
+  mostrarSecao('talhoes', true)
 }
 
 function atualizarTalhoes() {
@@ -659,6 +687,11 @@ const campoDataColheita = document.getElementById('data-colheita')
 campoDataColheita.value = dataParaInput(hoje())
 campoDataColheita.max = dataParaInput(hoje())
 let ultimoLote = null
+const avisoColheita = document.getElementById('colheita-aviso')
+// Trocar de talhão esconde o aviso de carência do talhão anterior.
+document.getElementById('colheita-talhao').addEventListener('change', () => {
+  avisoColheita.classList.add('hidden')
+})
 
 formColheita.addEventListener('submit', (evento) => {
   evento.preventDefault()
@@ -667,9 +700,11 @@ formColheita.addEventListener('submit', (evento) => {
   // Segurança alimentar: não deixa gerar lote de talhão em carência.
   const dias = diasParaColher(talhao.id)
   if (dias > 0) {
-    alert(`O ${talhao.nome} está em carência. Pode colher em ${dias} dias.`)
+    avisoColheita.innerText = `O ${talhao.nome} está em carência. Pode colher em ${dias} dias.`
+    avisoColheita.classList.remove('hidden')
     return
   }
+  avisoColheita.classList.add('hidden')
 
   const data = lerDataDoInput(campoDataColheita.value)
   const caixas = Number(document.getElementById('caixas').value)
@@ -688,7 +723,7 @@ formColheita.addEventListener('submit', (evento) => {
 document.getElementById('btn-ver-procedencia').addEventListener('click', () => {
   document.getElementById('select-lote').value = ultimoLote.codigo
   mostrarProcedencia()
-  mostrarSecao('procedencia')
+  mostrarSecao('procedencia', true)
 })
 
 // ---------- 9. Tela Procedência ----------
@@ -1046,8 +1081,16 @@ formContato.addEventListener('submit', function(evento) {
 // ---------- 11. Modo escuro (igual ao exemplo da apostila) ----------
 
 const htmlElement = document.querySelector('html')
-document.getElementById('btn-tema').addEventListener('click', () => {
-  htmlElement.classList.toggle('dark')
+const botaoTema = document.getElementById('btn-tema')
+botaoTema.setAttribute('aria-pressed', String(htmlElement.classList.contains('dark')))
+botaoTema.addEventListener('click', () => {
+  const escuro = htmlElement.classList.toggle('dark')
+  // aria-pressed diz ao leitor de tela se o modo escuro está ligado.
+  botaoTema.setAttribute('aria-pressed', String(escuro))
+  // Lembra a escolha para a próxima visita (try: alguns navegadores bloqueiam o localStorage).
+  try {
+    localStorage.setItem('raiz-tema', escuro ? 'escuro' : 'claro')
+  } catch (e) {}
 })
 
 // ---------- 12. Início ----------
@@ -1063,4 +1106,23 @@ const diasDaSemana = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira'
 document.getElementById('data-hoje').innerText = `${diasDaSemana[hoje().getDay()]}, ${formatarData(hoje())}`
 
 atualizarTudo()
-mostrarSecao('inicio')
+
+// Abre a seção que estiver no endereço (ex.: #talhoes) ou o Início.
+function secaoDoEndereco() {
+  const nome = location.hash.slice(1)
+  if (nome && document.getElementById('secao-' + nome)) {
+    return nome
+  }
+  return null
+}
+mostrarSecao(secaoDoEndereco() || 'inicio')
+
+// Botões Voltar e Avançar do navegador.
+window.addEventListener('popstate', () => {
+  const nome = secaoDoEndereco()
+  if (nome) {
+    mostrarSecao(nome, true)
+  } else if (location.hash === '') {
+    mostrarSecao('inicio', true)
+  }
+})

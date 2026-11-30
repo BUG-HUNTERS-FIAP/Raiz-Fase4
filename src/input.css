@@ -2,8 +2,8 @@
    O Tailwind lê este arquivo e as classes usadas no HTML e no JS e gera
    o dist/css/styles.css. Para gerar: npm run build */
 
-/* Fonte Inter do Google Fonts, importada como na apostila */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+/* A fonte Inter vem por <link> no <head> de cada página (index.html e boas-vindas.html).
+   Antes ela vinha por @import aqui, e o navegador só descobria a fonte depois de baixar o CSS. */
 @import "tailwindcss";
 
 /* Modo escuro controlado pelo botão (classe .dark no <html>) */
@@ -31,4 +31,30 @@
   --color-erro: #a8261e;         /* campos inválidos */
   --color-terra: #8a5a2b;        /* ilustrações */
   --color-broto: #7bc489;        /* detalhes no escuro */
+}
+
+/* Contorno de foco: verde da marca, grosso o bastante para ver em qualquer fundo.
+   Aparece só para quem navega pelo teclado (:focus-visible). */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-raiz);
+    outline-offset: 2px;
+  }
+  .dark :focus-visible {
+    outline-color: var(--color-broto);
+  }
+  /* Títulos recebem foco pelo JS ao trocar de seção: o leitor de tela anuncia, sem desenhar contorno. */
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+}
+
+/* Quem pediu ao sistema para reduzir movimento não vê transições. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
 }

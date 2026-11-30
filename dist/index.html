@@ -1,499 +1,148 @@
 <!DOCTYPE html>
+<!-- Raiz · página de boas-vindas (Parte 1 da Fase 4).
+     É a entrada do site: explica o que é o Raiz antes de mostrar os números do painel,
+     como pediu o feedback do professor. Conteúdo e mockup: Luiza. Implementação: Paulo.
+     O botão "Acessar plataforma" leva ao painel (painel.html). -->
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Raiz · Caderno de campo digital</title>
-  <meta name="description" content="Raiz: caderno de campo digital para a agricultura familiar. Protótipo das telas, PBL Fase 4 FIAP.">
+  <title>Raiz · Boas-vindas</title>
+  <meta name="description" content="Raiz: caderno de campo digital para a agricultura familiar. Organize os registros da lavoura e mostre de onde vêm os seus alimentos.">
   <link rel="icon" href="./images/raiz-folha.svg">
+  <!-- A fonte Inter vem do Google Fonts por <link> aqui no head (e não por @import no CSS):
+       o navegador começa a baixar a fonte junto com o CSS, sem esperar. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="./css/styles.css">
-  <!-- Aplica o tema salvo antes de desenhar a página (evita piscar claro antes do escuro). -->
-  <script>try { if (localStorage.getItem('raiz-tema') === 'escuro') document.documentElement.classList.add('dark') } catch (e) {}</script>
 </head>
-<body class="bg-areia font-inter text-texto antialiased dark:bg-noite dark:text-slate-100">
+<body class="bg-areia font-inter text-texto antialiased">
 
-  <!-- Atalho para quem usa teclado: aparece só ao receber foco (primeiro Tab). -->
-  <a href="#conteudo" class="sr-only rounded-xl bg-raiz px-4 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-30">Pular para o conteúdo</a>
-
-  <!-- ===================== CABEÇALHO E MENU ===================== -->
-  <header class="sticky top-0 z-20 border-b border-borda bg-white/95 dark:border-noite-borda dark:bg-noite/95">
-    <div class="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
-      <!-- A logo volta para a página de boas-vindas (o Início do painel continua no menu). -->
-      <a href="./boas-vindas.html" class="flex min-h-11 items-center gap-2 rounded-lg text-2xl font-extrabold tracking-tight text-raiz focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-raiz dark:text-broto" aria-label="Raiz, voltar para as boas-vindas">
+  <!-- ===================== CABEÇALHO ===================== -->
+  <header class="border-b border-borda bg-white">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+      <a href="./index.html" class="flex items-center gap-2 rounded-lg text-2xl font-extrabold tracking-tight text-raiz focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-raiz" aria-label="Raiz, página de boas-vindas">
         <svg class="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20C4 11.5 10.5 4.6 20.5 3.5C19.5 13.5 13 20 5 20M4.5 20C8.5 16 12.5 13 17 11.2"/></svg> Raiz
       </a>
-
-      <!-- No celular o menu vira uma barra fixa embaixo (como num app). A partir de md (768px) ele fica no topo. -->
-      <nav id="menu" aria-label="Menu principal" class="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-borda bg-white dark:border-noite-borda dark:bg-noite lg:static lg:ml-4 lg:flex lg:gap-1 lg:border-0 lg:bg-transparent">
-        <button type="button" data-secao="inicio" class="botao-menu flex lg:whitespace-nowrap flex-col items-center gap-1 py-2 text-xs font-semibold text-texto-2 duration-300 hover:text-raiz dark:text-slate-300 lg:flex-row lg:gap-2 lg:rounded-xl lg:px-3 lg:text-sm"><svg class="size-6 lg:size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11L12 3.5L20.5 11M5.5 9.5V20.5H18.5V9.5M10 20.5V14.5H14V20.5"/></svg>Início</button>
-        <button type="button" data-secao="registrar" class="botao-menu flex lg:whitespace-nowrap flex-col items-center gap-1 py-2 text-xs font-semibold text-texto-2 duration-300 hover:text-raiz dark:text-slate-300 lg:flex-row lg:gap-2 lg:rounded-xl lg:px-3 lg:text-sm"><svg class="size-6 lg:size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5C10.3 2.5 9 3.8 9 5.5V11.5C9 13.2 10.3 14.5 12 14.5C13.7 14.5 15 13.2 15 11.5V5.5C15 3.8 13.7 2.5 12 2.5ZM5 10.5C5 14.4 8.1 17.5 12 17.5C15.9 17.5 19 14.4 19 10.5M12 17.5V21.5M8.5 21.5H15.5"/></svg>Registrar</button>
-        <button type="button" data-secao="talhoes" class="botao-menu flex lg:whitespace-nowrap flex-col items-center gap-1 py-2 text-xs font-semibold text-texto-2 duration-300 hover:text-raiz dark:text-slate-300 lg:flex-row lg:gap-2 lg:rounded-xl lg:px-3 lg:text-sm"><svg class="size-6 lg:size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20C4 11.5 10.5 4.6 20.5 3.5C19.5 13.5 13 20 5 20M4.5 20C8.5 16 12.5 13 17 11.2"/></svg>Talhões</button>
-        <button type="button" data-secao="procedencia" class="botao-menu flex lg:whitespace-nowrap flex-col items-center gap-1 py-2 text-xs font-semibold text-texto-2 duration-300 hover:text-raiz dark:text-slate-300 lg:flex-row lg:gap-2 lg:rounded-xl lg:px-3 lg:text-sm"><svg class="size-6 lg:size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3H9.5V9.5H3ZM14.5 3H21V9.5H14.5ZM3 14.5H9.5V21H3ZM14.5 14.5H17M21 14.5V18M14.5 18V21H18M21 21H21.01"/></svg>Procedência</button>
-        <button type="button" data-secao="contato" class="botao-menu flex lg:whitespace-nowrap flex-col items-center gap-1 py-2 text-xs font-semibold text-texto-2 duration-300 hover:text-raiz dark:text-slate-300 lg:flex-row lg:gap-2 lg:rounded-xl lg:px-3 lg:text-sm"><svg class="size-6 lg:size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5C9.8 3.5 8 5.3 8 7.5C8 9.7 9.8 11.5 12 11.5C14.2 11.5 16 9.7 16 7.5C16 5.3 14.2 3.5 12 3.5ZM4.5 20.5C4.5 16.4 7.9 13.5 12 13.5C16.1 13.5 19.5 16.4 19.5 20.5"/></svg>Fale Conosco</button>
-      </nav>
-
-      <!-- Botão do modo escuro: igual ao exemplo da apostila (classList.toggle('dark') no <html>) -->
-      <button type="button" id="btn-tema" aria-pressed="false" class="ml-auto flex size-11 items-center justify-center rounded-xl border border-borda text-texto-2 duration-300 hover:border-raiz hover:text-raiz dark:border-noite-borda dark:text-slate-300" aria-label="Modo escuro">
-        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5C19.3 15.1 18 15.4 16.6 15.4C11.9 15.4 8.1 11.6 8.1 6.9C8.1 5.5 8.4 4.2 9 3C5.5 4.3 3 7.7 3 11.6C3 16.8 7.2 21 12.4 21C16.3 21 19.7 18.5 21 15Z"/></svg>
-      </button>
+      <a href="./painel.html" class="inline-flex min-h-11 items-center rounded-xl bg-raiz px-4 py-2 text-sm font-semibold text-white duration-300 hover:bg-raiz-escuro focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-raiz sm:px-5 sm:text-base">Acessar plataforma</a>
     </div>
   </header>
 
-  <main id="conteudo" tabindex="-1" class="mx-auto max-w-6xl outline-none px-4 py-8 pb-28 lg:pb-12">
+  <main class="mx-auto max-w-6xl px-4 pb-12">
 
-    <!-- ===================== 1. INÍCIO (HOME) ===================== -->
-    <section id="secao-inicio" class="secao" aria-labelledby="titulo-inicio">
-      <div class="grid gap-6 lg:grid-cols-3">
-        <div class="flex flex-col gap-6 lg:col-span-2">
+    <!-- ===================== ABERTURA ===================== -->
+    <!-- Desktop: texto à esquerda e paisagem à direita. Celular: a imagem fica abaixo do texto. -->
+    <section class="grid items-center gap-6 py-10 md:grid-cols-2 md:gap-10 md:py-14" aria-labelledby="titulo-boas-vindas">
+      <div>
+        <p class="mb-4 inline-block rounded-full bg-sucesso-fundo px-3 py-1 text-sm font-semibold text-raiz">Bem-vindo ao Raiz</p>
+        <h1 id="titulo-boas-vindas" class="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">Caderno de campo digital para a agricultura familiar</h1>
+        <p class="mt-4 max-w-md text-lg text-texto-2">Organize os registros da lavoura e mostre de onde vêm os seus alimentos.</p>
+      </div>
+      <!-- Paisagem em WebP em três larguras: o navegador baixa só a que serve para a tela.
+           fetchpriority="high" porque é a maior imagem visível quando a página abre. -->
+      <img src="./images/boas-vindas/paisagem-rural-1024.webp" srcset="./images/boas-vindas/paisagem-rural-640.webp 640w, ./images/boas-vindas/paisagem-rural-1024.webp 1024w, ./images/boas-vindas/paisagem-rural-1600.webp 1600w" sizes="(min-width: 768px) 50vw, 100vw" width="1600" height="640" fetchpriority="high" decoding="async" class="h-auto w-full" alt="Ilustração de uma paisagem rural com uma casa entre colinas e uma lavoura em faixas verdes.">
+    </section>
 
-          <div class="rounded-3xl bg-[url('../images/cena-lavoura.svg')] bg-cover bg-center p-4 sm:p-6">
-            <div class="max-w-md rounded-2xl bg-white/90 p-5 dark:bg-noite/90">
-              <p class="text-sm font-semibold text-texto-2 dark:text-slate-300" id="data-hoje">Hoje</p>
-              <h1 id="titulo-inicio" class="text-3xl font-extrabold tracking-tight">Bom dia, seu João</h1>
-              <p class="text-texto-2 dark:text-slate-300">Sítio Boa Esperança · Cravinhos, SP</p>
-            </div>
-          </div>
+    <!-- ===================== O QUE VOCÊ PODE FAZER ===================== -->
+    <!-- Seis cards na ordem do roteiro. Cada etiqueta usa o mesmo nome do menu da plataforma.
+         Duas colunas a partir de md (768px), uma coluna no celular. -->
+    <section aria-labelledby="titulo-recursos">
+      <h2 id="titulo-recursos" class="mb-6 text-2xl font-bold sm:text-3xl">O que você pode fazer</h2>
 
-          <div class="grid gap-4 sm:grid-cols-2">
-            <button type="button" data-secao="registrar" class="flex items-center gap-4 rounded-2xl bg-raiz p-5 text-left text-white duration-300 hover:bg-raiz-escuro">
-              <svg class="size-9 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5C10.3 2.5 9 3.8 9 5.5V11.5C9 13.2 10.3 14.5 12 14.5C13.7 14.5 15 13.2 15 11.5V5.5C15 3.8 13.7 2.5 12 2.5ZM5 10.5C5 14.4 8.1 17.5 12 17.5C15.9 17.5 19 14.4 19 10.5M12 17.5V21.5M8.5 21.5H15.5"/></svg>
-              <span><strong class="block text-xl">Registrar aplicação</strong><span class="text-sm text-folha">Fale ou digite o que você aplicou</span></span>
-            </button>
-            <button type="button" data-secao="talhoes" class="flex items-center gap-4 rounded-2xl border-2 border-raiz bg-white p-5 text-left text-raiz duration-300 hover:bg-folha dark:border-broto dark:bg-noite-card dark:text-broto">
-              <svg class="size-9 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3H9.5V9.5H3ZM14.5 3H21V9.5H14.5ZM3 14.5H9.5V21H3ZM14.5 14.5H17M21 14.5V18M14.5 18V21H18M21 21H21.01"/></svg>
-              <span><strong class="block text-xl">Colher e gerar etiqueta</strong><span class="text-sm text-texto-2 dark:text-slate-300">Cria o lote com QR Code</span></span>
-            </button>
+      <ul class="grid gap-4 md:grid-cols-2">
+        <li class="flex gap-3 rounded-2xl border border-borda bg-white p-4 sm:gap-4 sm:p-5">
+          <span class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-folha sm:size-16"><img src="./images/boas-vindas/inicio-casa.webp" width="96" height="96" class="size-8 sm:size-11" alt="" loading="lazy"></span>
+          <div class="border-l border-borda pl-3 sm:pl-4">
+            <p class="mb-2 inline-block rounded-full bg-sucesso-fundo px-2.5 py-0.5 text-xs font-semibold text-raiz">Início</p>
+            <h3 class="text-lg font-bold">Veja o resumo da lavoura</h3>
+            <p class="mt-1 text-texto-2">Confira os últimos registros, os lotes gerados e as áreas onde ainda é preciso esperar para colher.</p>
           </div>
+        </li>
 
-          <div class="grid grid-cols-3 gap-3">
-            <div class="rounded-2xl border border-borda bg-white p-4 text-center dark:border-noite-borda dark:bg-noite-card">
-              <p id="total-registros" class="text-3xl font-extrabold">0</p>
-              <p class="text-sm text-texto-2 dark:text-slate-300">aplicações</p>
-            </div>
-            <div class="rounded-2xl border border-borda bg-white p-4 text-center dark:border-noite-borda dark:bg-noite-card">
-              <p id="total-lotes" class="text-3xl font-extrabold">0</p>
-              <p class="text-sm text-texto-2 dark:text-slate-300">lotes</p>
-            </div>
-            <div class="rounded-2xl border border-borda bg-white p-4 text-center dark:border-noite-borda dark:bg-noite-card">
-              <p id="total-carencia" class="text-3xl font-extrabold text-atencao dark:text-amber-300">0</p>
-              <p class="text-sm text-texto-2 dark:text-slate-300">em carência</p>
-            </div>
+        <li class="flex gap-3 rounded-2xl border border-borda bg-white p-4 sm:gap-4 sm:p-5">
+          <span class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-folha sm:size-16"><img src="./images/boas-vindas/registrar-microfone.webp" width="96" height="96" class="size-8 sm:size-11" alt="" loading="lazy"></span>
+          <div class="border-l border-borda pl-3 sm:pl-4">
+            <p class="mb-2 inline-block rounded-full bg-sucesso-fundo px-2.5 py-0.5 text-xs font-semibold text-raiz">Registrar</p>
+            <h3 class="text-lg font-bold">Anote o que aplicou</h3>
+            <p class="mt-1 text-texto-2">Informe o produto, a quantidade, onde e quando aplicou. O microfone preenche um exemplo para você testar.</p>
           </div>
+        </li>
 
-          <div>
-            <h2 class="mb-3 text-xl font-bold">Seus talhões</h2>
-            <div id="inicio-talhoes" class="grid gap-3 sm:grid-cols-2"></div>
+        <li class="flex gap-3 rounded-2xl border border-borda bg-white p-4 sm:gap-4 sm:p-5">
+          <span class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-folha sm:size-16"><img src="./images/boas-vindas/talhoes-broto.webp" width="96" height="96" class="size-8 sm:size-11" alt="" loading="lazy"></span>
+          <div class="border-l border-borda pl-3 sm:pl-4">
+            <p class="mb-2 inline-block rounded-full bg-sucesso-fundo px-2.5 py-0.5 text-xs font-semibold text-raiz">Talhões</p>
+            <h3 class="text-lg font-bold">Saiba quando colher</h3>
+            <p class="mt-1 text-texto-2">Veja o histórico de cada área e quanto tempo falta para poder colher. Confira também o relatório de registros.</p>
           </div>
+        </li>
 
-          <div class="rounded-2xl border border-borda bg-white p-5 dark:border-noite-borda dark:bg-noite-card">
-            <h2 class="mb-3 text-xl font-bold">Últimos registros</h2>
-            <ul id="inicio-ultimos" class="divide-y divide-borda dark:divide-noite-borda"></ul>
+        <li class="flex gap-3 rounded-2xl border border-borda bg-white p-4 sm:gap-4 sm:p-5">
+          <span class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-folha sm:size-16"><img src="./images/boas-vindas/colheita-etiqueta.webp" width="96" height="96" class="size-8 sm:size-11" alt="" loading="lazy"></span>
+          <div class="border-l border-borda pl-3 sm:pl-4">
+            <p class="mb-2 inline-block rounded-full bg-sucesso-fundo px-2.5 py-0.5 text-xs font-semibold text-raiz">Talhões</p>
+            <h3 class="text-lg font-bold">Registre a colheita e gere a etiqueta</h3>
+            <p class="mt-1 text-texto-2">Escolha a área e informe a data e o número de caixas. O Raiz gera um lote e uma etiqueta com QR Code.</p>
           </div>
-        </div>
+        </li>
 
-        <aside class="flex flex-col gap-6" aria-label="Pitch vídeo e ajuda">
-          <div id="video" class="rounded-2xl border border-borda bg-white p-5 dark:border-noite-borda dark:bg-noite-card">
-            <h2 class="flex items-center gap-2 text-xl font-bold"><svg class="size-6 text-raiz dark:text-broto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3C7 3 3 7 3 12C3 17 7 21 12 21C17 21 21 17 21 12C21 7 17 3 12 3ZM10 8.5V15.5L15.5 12Z"/></svg> Pitch vídeo</h2>
-            <p class="mb-3 text-sm text-texto-2 dark:text-slate-300">A navegação por todas as telas do Raiz.</p>
-            <!-- PITCH VÍDEO: vídeo de navegação publicado no YouTube (ID I5J52yaLe0c).
-                 A página mostra só a capa; o player do YouTube entra no clique (app.js, "Pitch vídeo").
-                 Para trocar o vídeo, mude o ID no data-video, na capa (img) e no href do link abaixo. -->
-            <button type="button" id="abrir-video" data-video="I5J52yaLe0c" class="group relative block aspect-video w-full overflow-hidden rounded-xl bg-noite focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-raiz" aria-label="Assistir ao pitch vídeo do Raiz">
-              <img src="https://i.ytimg.com/vi/I5J52yaLe0c/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" class="size-full object-cover opacity-90 duration-300 group-hover:opacity-100">
-              <span class="absolute inset-0 m-auto flex size-16 items-center justify-center rounded-full bg-raiz text-white shadow-lg duration-300 group-hover:bg-raiz-escuro" aria-hidden="true">
-                <svg class="ml-1 size-8" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5V18.5L18.5 12Z"/></svg>
-              </span>
-            </button>
-            <p class="mt-3 text-sm">Link do vídeo: <a id="link-video" href="https://youtu.be/I5J52yaLe0c" target="_blank" rel="noopener" class="font-semibold text-raiz underline dark:text-broto">youtu.be/I5J52yaLe0c</a></p>
+        <li class="flex gap-3 rounded-2xl border border-borda bg-white p-4 sm:gap-4 sm:p-5">
+          <span class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-folha sm:size-16"><img src="./images/boas-vindas/procedencia-qr.webp" width="96" height="96" class="size-8 sm:size-11" alt="" loading="lazy"></span>
+          <div class="border-l border-borda pl-3 sm:pl-4">
+            <p class="mb-2 inline-block rounded-full bg-sucesso-fundo px-2.5 py-0.5 text-xs font-semibold text-raiz">Procedência</p>
+            <h3 class="text-lg font-bold">Mostre de onde veio o alimento</h3>
+            <p class="mt-1 text-texto-2">Escolha um lote e veja o que o comprador encontra ao apontar a câmera do celular para o QR Code.</p>
           </div>
-          <div class="rounded-2xl bg-folha p-5 dark:bg-noite-card">
-            <h2 class="font-bold">Como usar</h2>
-            <ul class="mt-2 list-disc pl-5 text-sm text-texto-2 dark:text-slate-300">
-              <li>Registre cada aplicação no dia em que fizer.</li>
-              <li>Veja em Talhões quando pode colher.</li>
-              <li>Na colheita, gere o lote e cole a etiqueta na caixa.</li>
-            </ul>
+        </li>
+
+        <li class="flex gap-3 rounded-2xl border border-borda bg-white p-4 sm:gap-4 sm:p-5">
+          <span class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-folha sm:size-16"><img src="./images/boas-vindas/fale-conosco-conversa.webp" width="96" height="96" class="size-8 sm:size-11" alt="" loading="lazy"></span>
+          <div class="border-l border-borda pl-3 sm:pl-4">
+            <p class="mb-2 inline-block rounded-full bg-sucesso-fundo px-2.5 py-0.5 text-xs font-semibold text-raiz">Fale Conosco</p>
+            <h3 class="text-lg font-bold">Conheça a equipe e teste o formulário</h3>
+            <p class="mt-1 text-texto-2">Veja quem fez o projeto e teste o formulário de dúvidas e sugestões. O envio é simulado.</p>
           </div>
-        </aside>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== PITCH VÍDEO ===================== -->
+    <!-- O enunciado pede o Pitch Vídeo na primeira página. Este bloco está reservado para o vídeo da Fase 4 (parte 5, Xande).
+         Para colocar o vídeo:
+           1. Troque a div "espaco-video" pelo iframe abaixo, com o ID do vídeo no lugar de ID_DO_VIDEO:
+              <iframe class="aspect-video w-full rounded-xl bg-noite" src="https://www.youtube.com/embed/ID_DO_VIDEO" title="Pitch vídeo do Raiz" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+           2. No link "link-video", troque o href e o texto pelo endereço youtu.be/ID_DO_VIDEO.
+         O iframe fica com loading="lazy" para o player do YouTube só carregar quando a pessoa chegar nesta parte da página. -->
+    <section id="pitch-video" class="mt-10 rounded-2xl border border-borda bg-white p-5 sm:p-6" aria-labelledby="titulo-pitch">
+      <h2 id="titulo-pitch" class="text-2xl font-bold sm:text-3xl">Pitch Vídeo</h2>
+      <p class="mt-2 text-texto-2">Em poucos minutos, veja o Raiz funcionando e as mudanças desta fase.</p>
+      <div id="espaco-video" class="mt-4 flex aspect-video w-full items-center justify-center rounded-xl border-2 border-dashed border-borda bg-areia p-4 text-center text-texto-2">
+        O vídeo da Fase 4 entra aqui.
+      </div>
+      <p class="mt-3 text-sm">Link do vídeo: <a id="link-video" href="#pitch-video" class="font-semibold text-raiz underline underline-offset-4 hover:text-raiz-escuro focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-raiz">em breve</a></p>
+    </section>
+
+    <!-- ===================== RODAPÉ: PROCEDÊNCIA ===================== -->
+    <!-- No celular o ícone fica acima do título; a partir de sm ele vai para a esquerda. -->
+    <section class="mt-10 flex flex-col gap-4 rounded-2xl bg-folha p-6 sm:flex-row sm:items-center sm:gap-8 sm:p-8" aria-labelledby="titulo-procedencia">
+      <img src="./images/boas-vindas/rodape-mao-com-broto.webp" width="192" height="192" class="size-20 shrink-0 self-center sm:size-24" alt="" loading="lazy">
+      <div>
+        <h2 id="titulo-procedencia" class="text-xl font-bold sm:text-2xl">Procedência do campo à mesa</h2>
+        <p class="mt-3 text-texto-2">O Raiz ajuda a guardar o histórico da lavoura e a mostrar de onde vêm os alimentos.</p>
+        <p class="mt-3 text-texto-2">A norma brasileira de rastreabilidade orienta o produtor a identificar os lotes e manter os registros do que aplicou na lavoura.</p>
+        <a href="https://sistemasweb.agricultura.gov.br/sislegis/action/detalhaAto.do?chave=1000872877&amp;method=visualizarAtoPortalMapa" target="_blank" rel="noopener" class="mt-4 inline-block rounded-lg py-2 font-semibold text-raiz underline underline-offset-4 hover:text-raiz-escuro focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-raiz">
+          Consultar a norma do MAPA e da Anvisa<svg class="ml-1 inline size-4 align-[-2px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7H17V16"/></svg>
+          <span class="sr-only">(abre em nova aba)</span>
+        </a>
       </div>
     </section>
 
-    <!-- ===================== 2. REGISTRAR APLICAÇÃO ===================== -->
-    <section id="secao-registrar" class="secao hidden" aria-labelledby="titulo-registrar">
-      <h2 id="titulo-registrar" class="text-3xl font-extrabold tracking-tight">Registrar aplicação</h2>
-      <p class="mb-6 text-texto-2 dark:text-slate-300">Fale o que você aplicou na lavoura ou preencha o formulário.</p>
-
-      <div class="grid gap-6 lg:grid-cols-5">
-        <div class="flex flex-col items-center rounded-3xl bg-noite p-6 text-center text-white lg:col-span-2">
-          <p class="text-xl font-bold">Registro por voz</p>
-          <p class="text-sm text-slate-300">Toque no microfone e fale do seu jeito.</p>
-          <button type="button" id="btn-voz" class="my-6 flex size-24 items-center justify-center rounded-full bg-white text-noite duration-300 hover:scale-105" aria-label="Falar o registro">
-            <svg class="size-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5C10.3 2.5 9 3.8 9 5.5V11.5C9 13.2 10.3 14.5 12 14.5C13.7 14.5 15 13.2 15 11.5V5.5C15 3.8 13.7 2.5 12 2.5ZM5 10.5C5 14.4 8.1 17.5 12 17.5C15.9 17.5 19 14.4 19 10.5M12 17.5V21.5M8.5 21.5H15.5"/></svg>
-          </button>
-          <p id="voz-status" class="min-h-12 text-slate-200">Exemplo: "Apliquei cinco litros de calda bordalesa no talhão um, hoje."</p>
-          <p class="mt-4 text-xs text-slate-400">Simulação: neste protótipo o microfone preenche o formulário com o exemplo acima.</p>
-        </div>
-
-        <form id="form-registro" class="rounded-2xl border border-borda bg-white p-6 dark:border-noite-borda dark:bg-noite-card lg:col-span-3">
-          <div class="grid gap-4 sm:grid-cols-2">
-            <div class="sm:col-span-2">
-              <label for="produto" class="mb-1 block font-semibold">O que você aplicou <span class="text-erro dark:text-red-300">*</span></label>
-              <select id="produto" required class="w-full rounded-xl border border-borda bg-white px-4 py-3 user-invalid:border-erro dark:border-noite-borda dark:bg-noite">
-                <option value="">Escolha o produto</option>
-              </select>
-            </div>
-            <div>
-              <label for="quantidade" class="mb-1 block font-semibold">Quanto <span class="text-erro dark:text-red-300">*</span></label>
-              <input type="number" id="quantidade" required min="0.1" max="10000" step="0.1" class="w-full rounded-xl border border-borda bg-white px-4 py-3 user-invalid:border-erro dark:border-noite-borda dark:bg-noite">
-            </div>
-            <div>
-              <label for="unidade" class="mb-1 block font-semibold">Unidade</label>
-              <select id="unidade" class="w-full rounded-xl border border-borda bg-white px-4 py-3 dark:border-noite-borda dark:bg-noite">
-                <option>litros</option>
-                <option>kg</option>
-                <option>mL</option>
-                <option>g</option>
-              </select>
-            </div>
-            <div>
-              <label for="talhao" class="mb-1 block font-semibold">Onde <span class="text-erro dark:text-red-300">*</span></label>
-              <select id="talhao" required class="w-full rounded-xl border border-borda bg-white px-4 py-3 user-invalid:border-erro dark:border-noite-borda dark:bg-noite">
-                <option value="">Escolha o talhão</option>
-              </select>
-            </div>
-            <div>
-              <label for="data-aplicacao" class="mb-1 block font-semibold">Quando <span class="text-erro dark:text-red-300">*</span></label>
-              <input type="date" id="data-aplicacao" required class="w-full rounded-xl border border-borda bg-white px-4 py-3 user-invalid:border-erro dark:border-noite-borda dark:bg-noite">
-            </div>
-            <div class="sm:col-span-2">
-              <label for="receituario" class="mb-1 block font-semibold">Receituário agronômico (opcional)</label>
-              <input type="text" id="receituario" maxlength="30" placeholder="Ex.: Rec. 2026-118" class="w-full rounded-xl border border-borda bg-white px-4 py-3 dark:border-noite-borda dark:bg-noite">
-            </div>
-          </div>
-          <button type="submit" class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-raiz px-5 py-3 font-semibold text-white duration-300 hover:bg-raiz-escuro"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5L9.5 17.5L19.5 6.5"/></svg> Salvar registro</button>
-          <p id="registro-mensagem" class="mt-4 hidden rounded-xl bg-sucesso-fundo p-4 font-semibold text-sucesso" role="status"></p>
-        </form>
-      </div>
-    </section>
-
-    <!-- ===================== 3. TALHÕES E LOTES ===================== -->
-    <section id="secao-talhoes" class="secao hidden" aria-labelledby="titulo-talhoes">
-      <h2 id="titulo-talhoes" class="text-3xl font-extrabold tracking-tight">Talhões e lotes</h2>
-      <p class="mb-6 text-texto-2 dark:text-slate-300">Prazo de carência, colheita com etiqueta e o relatório de tudo o que foi registrado.</p>
-
-      <!-- Pesquisa e filtro dos talhões (Fase 4): a lista abaixo muda conforme a pessoa digita ou escolhe uma opção -->
-      <p id="talhoes-proxima" class="mb-4 flex items-center gap-2 rounded-2xl bg-folha px-4 py-3 font-semibold dark:bg-noite-card"></p>
-
-      <div id="filtro-talhoes" role="search" aria-label="Pesquisar talhões" class="mb-4 flex flex-col gap-4 rounded-2xl border border-borda bg-white p-4 dark:border-noite-borda dark:bg-noite-card">
-        <div class="grid gap-4 md:grid-cols-3">
-          <div class="md:col-span-2">
-            <label for="busca-talhao" class="mb-1 block font-semibold">Buscar talhão</label>
-            <!-- list liga o campo ao datalist: o navegador sugere nomes e culturas enquanto a pessoa digita -->
-            <input type="search" id="busca-talhao" list="sugestoes-talhao" placeholder="Nome ou cultura, ex: tomate" autocomplete="off" aria-describedby="dica-busca" class="w-full rounded-xl border border-borda bg-white px-4 py-3 dark:border-noite-borda dark:bg-noite">
-            <datalist id="sugestoes-talhao"></datalist>
-            <p id="dica-busca" class="mt-1 text-sm text-texto-2 dark:text-slate-300">Pode digitar sem acento.</p>
-          </div>
-          <div>
-            <label for="ordem-talhoes" class="mb-1 block font-semibold">Ordenar por</label>
-            <select id="ordem-talhoes" class="w-full rounded-xl border border-borda bg-white px-4 py-3 dark:border-noite-borda dark:bg-noite">
-              <option value="numero">Número do talhão</option>
-              <option value="carencia">Menos dias para colher</option>
-              <option value="area">Maior área</option>
-              <option value="cultura">Cultura (A a Z)</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Situação em botões grandes (melhor para tocar no celular do que um select). O número de cada botão é preenchido pelo JS -->
-        <div>
-          <p id="titulo-situacao" class="mb-2 font-semibold">Situação</p>
-          <div id="filtro-situacao" role="group" aria-labelledby="titulo-situacao" class="flex flex-wrap gap-2">
-            <button type="button" data-situacao="todos" aria-pressed="true" class="botao-situacao rounded-full border-2 px-4 py-2 font-semibold duration-300 hover:border-raiz dark:hover:border-broto">Todos <span class="contagem-situacao"></span></button>
-            <button type="button" data-situacao="liberado" aria-pressed="false" class="botao-situacao rounded-full border-2 px-4 py-2 font-semibold duration-300 hover:border-raiz dark:hover:border-broto">Liberados <span class="contagem-situacao"></span></button>
-            <button type="button" data-situacao="carencia" aria-pressed="false" class="botao-situacao rounded-full border-2 px-4 py-2 font-semibold duration-300 hover:border-raiz dark:hover:border-broto">Em carência <span class="contagem-situacao"></span></button>
-          </div>
-        </div>
-      </div>
-
-      <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-        <!-- aria-live avisa o leitor de tela quando o número muda -->
-        <p id="talhoes-contador" aria-live="polite" class="text-sm font-semibold text-texto-2 dark:text-slate-300"></p>
-        <button type="button" id="btn-limpar-filtros" class="hidden rounded-xl border-2 border-raiz px-4 py-2 text-sm font-semibold text-raiz duration-300 hover:bg-raiz hover:text-white dark:border-broto dark:text-broto">Limpar filtros</button>
-      </div>
-
-      <div id="talhoes-vazio" class="mb-6 hidden rounded-2xl border border-dashed border-borda p-6 text-center text-texto-2 dark:border-noite-borda dark:text-slate-300">
-        <p class="font-semibold">Nenhum talhão encontrado.</p>
-        <p class="mt-1 text-sm">Confira o que foi digitado ou troque a situação.</p>
-        <button type="button" id="btn-limpar-vazio" class="mt-4 rounded-xl bg-raiz px-5 py-3 font-semibold text-white duration-300 hover:bg-raiz-escuro">Ver todos os talhões</button>
-      </div>
-
-      <div id="lista-talhoes" class="grid gap-6 md:grid-cols-2"></div>
-
-      <div class="mt-6 grid gap-6 md:grid-cols-2">
-        <form id="form-colheita" class="rounded-2xl border border-borda bg-white p-6 dark:border-noite-borda dark:bg-noite-card">
-          <h3 class="mb-4 text-xl font-bold">Colheita de hoje</h3>
-          <label for="colheita-talhao" class="mb-1 block font-semibold">Talhão</label>
-          <select id="colheita-talhao" required class="mb-4 w-full rounded-xl border border-borda bg-white px-4 py-3 dark:border-noite-borda dark:bg-noite"></select>
-          <label for="caixas" class="mb-1 block font-semibold">Quantas caixas?</label>
-          <input type="number" id="caixas" required min="1" max="999" value="120" class="mb-4 w-full rounded-xl border border-borda bg-white px-4 py-3 user-invalid:border-erro dark:border-noite-borda dark:bg-noite">
-          <label for="data-colheita" class="mb-1 block font-semibold">Data da colheita</label>
-          <input type="date" id="data-colheita" required class="mb-6 w-full rounded-xl border border-borda bg-white px-4 py-3 user-invalid:border-erro dark:border-noite-borda dark:bg-noite">
-          <!-- Aviso de carência: aparece aqui no formulário (antes era um alert do navegador). -->
-          <p id="colheita-aviso" class="mb-4 hidden rounded-xl bg-atencao-fundo p-4 font-semibold text-atencao" role="alert"></p>
-          <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-raiz px-5 py-3 font-semibold text-white duration-300 hover:bg-raiz-escuro"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3H9.5V9.5H3ZM14.5 3H21V9.5H14.5ZM3 14.5H9.5V21H3ZM14.5 14.5H17M21 14.5V18M14.5 18V21H18M21 21H21.01"/></svg> Gerar lote e etiqueta</button>
-        </form>
-
-        <div class="flex flex-col items-center justify-center rounded-2xl border border-borda bg-white p-6 text-center dark:border-noite-borda dark:bg-noite-card">
-          <p id="etiqueta-vazia" class="text-texto-2 dark:text-slate-300">A etiqueta aparece aqui depois de gerar o lote.</p>
-          <div id="etiqueta" class="hidden w-full max-w-xs">
-            <div class="rounded-2xl border-2 border-dashed border-borda bg-white p-5 text-texto">
-              <p class="text-xs font-bold tracking-wide text-texto-2">SÍTIO BOA ESPERANÇA</p>
-              <img src="./images/lote-exemplo.svg" alt="QR Code do lote" class="mx-auto my-3 size-40">
-              <p id="etiqueta-codigo" class="text-xl font-extrabold">LOTE</p>
-              <p id="etiqueta-descricao" class="text-sm text-texto-2"></p>
-            </div>
-            <button type="button" id="btn-ver-procedencia" class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl border-2 border-raiz px-5 py-3 font-semibold text-raiz duration-300 hover:bg-raiz hover:text-white dark:border-broto dark:text-broto"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4H5.5L8 15.5H18.5L20.5 7.5H6.5M9.5 19.5H9.6M17 19.5H17.1"/></svg> Ver o que o comprador vê</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="mt-6 rounded-2xl border border-borda bg-white p-6 dark:border-noite-borda dark:bg-noite-card">
-        <h3 class="text-xl font-bold">Relatório de rastreabilidade</h3>
-        <p class="mb-4 text-sm text-texto-2 dark:text-slate-300">Todos os registros, do mais novo para o mais antigo. Guardados por 18 meses, como pede a norma.</p>
-        <div class="overflow-x-auto">
-          <table class="w-full min-w-[560px] text-left text-sm">
-            <thead class="text-xs uppercase tracking-wide text-texto-2 dark:text-slate-300">
-              <tr><th class="py-2 pr-3">Data</th><th class="py-2 pr-3">Talhão</th><th class="py-2 pr-3">Produto</th><th class="py-2 pr-3">Quantidade</th><th class="py-2">Receituário</th></tr>
-            </thead>
-            <tbody id="tabela-registros" class="divide-y divide-borda dark:divide-noite-borda"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== 4. PROCEDÊNCIA ===================== -->
-    <section id="secao-procedencia" class="secao hidden" aria-labelledby="titulo-procedencia">
-      <h2 id="titulo-procedencia" class="text-3xl font-extrabold tracking-tight">Procedência do lote</h2>
-      <p class="mb-6 text-texto-2 dark:text-slate-300">É o que o comprador vê quando aponta a câmera para o QR da etiqueta.</p>
-
-      <label for="select-lote" class="mb-1 block font-semibold">Escolha o lote</label>
-      <select id="select-lote" class="mb-6 w-full rounded-xl border border-borda bg-white px-4 py-3 dark:border-noite-borda dark:bg-noite sm:w-80"></select>
-
-      <div class="grid gap-6 lg:grid-cols-3">
-        <div class="flex flex-col gap-6 lg:col-span-2">
-          <div class="rounded-3xl bg-folha p-6 dark:bg-noite-card">
-            <h3 id="proc-titulo" class="text-2xl font-extrabold">Produto</h3>
-            <p id="proc-subtitulo" class="text-texto-2 dark:text-slate-300"></p>
-            <p id="proc-selo" class="mt-3 inline-flex items-center gap-1 rounded-full bg-sucesso-fundo px-3 py-1 text-sm font-semibold text-sucesso"></p>
-          </div>
-          <div class="grid gap-3 sm:grid-cols-3">
-            <div class="rounded-2xl border border-borda bg-white p-4 dark:border-noite-borda dark:bg-noite-card">
-              <p class="text-sm text-texto-2 dark:text-slate-300">Onde foi plantado</p>
-              <p class="font-bold">Cravinhos, São Paulo</p>
-            </div>
-            <div class="rounded-2xl border border-borda bg-white p-4 dark:border-noite-borda dark:bg-noite-card">
-              <p class="text-sm text-texto-2 dark:text-slate-300">Quem plantou</p>
-              <p class="font-bold">João da Silva</p>
-            </div>
-            <div class="rounded-2xl border border-borda bg-white p-4 dark:border-noite-borda dark:bg-noite-card">
-              <p class="text-sm text-texto-2 dark:text-slate-300">Talhão e quantidade</p>
-              <p id="proc-talhao" class="font-bold"></p>
-            </div>
-          </div>
-          <div class="rounded-2xl border border-borda bg-white p-6 dark:border-noite-borda dark:bg-noite-card">
-            <h3 class="mb-4 text-xl font-bold">O que foi aplicado na lavoura</h3>
-            <ul id="proc-historico" class="flex flex-col gap-4"></ul>
-          </div>
-        </div>
-        <aside class="h-fit rounded-2xl border border-borda bg-white p-6 text-center dark:border-noite-borda dark:bg-noite-card" aria-label="QR Code do lote">
-          <img src="./images/lote-exemplo.svg" alt="QR Code de exemplo do lote" class="mx-auto size-48 rounded-xl bg-white p-2">
-          <p id="proc-codigo" class="mt-3 font-bold">LOTE</p>
-          <p class="mt-2 text-sm text-texto-2 dark:text-slate-300">Registros feitos pelo produtor no dia de cada aplicação.</p>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ===================== 5. FALE CONOSCO ===================== -->
-    <section id="secao-contato" class="secao hidden" aria-labelledby="titulo-contato">
-      <h2 id="titulo-contato" class="text-3xl font-extrabold tracking-tight">Fale Conosco</h2>
-      <p class="mb-6 text-texto-2 dark:text-slate-300">Dúvida, sugestão ou interesse em testar o Raiz. Os campos com <span class="text-erro dark:text-red-300">*</span> são obrigatórios.</p>
-
-      <div class="grid gap-6 lg:grid-cols-3">
-        <!-- Validação aprimorada via JavaScript (Fase 4): nome completo, e-mail, mensagem com contador. -->
-        <form id="form-contato" novalidate class="rounded-2xl border border-borda bg-white p-6 dark:border-noite-borda dark:bg-noite-card lg:col-span-2" aria-label="Formulário Fale Conosco">
-          <!-- Mensagem de sucesso após envio demonstrativo -->
-          <div id="contato-sucesso" class="mb-4 hidden rounded-xl bg-sucesso-fundo p-4" role="status" aria-live="polite">
-            <p class="font-semibold text-sucesso" id="contato-sucesso-texto"></p>
-            <p class="mt-1 text-sm text-sucesso">Protótipo acadêmico: nenhum dado foi transmitido. Esta é uma demonstração de validação.</p>
-          </div>
-          <div class="grid gap-4 sm:grid-cols-2">
-
-            <!-- Campo: Nome completo -->
-            <div>
-              <label for="nome" class="mb-1 block font-semibold">Nome completo <span class="text-erro dark:text-red-300">*</span></label>
-              <input
-                type="text"
-                id="nome"
-                name="nome"
-                required
-                maxlength="80"
-                autocomplete="name"
-                placeholder="Ex.: João Silva"
-                aria-required="true"
-                aria-describedby="nome-erro"
-                class="fc-campo w-full rounded-xl border border-borda bg-white px-4 py-3 dark:border-noite-borda dark:bg-noite"
-              >
-              <p id="nome-erro" class="mt-1 hidden text-sm font-semibold text-erro dark:text-red-300" role="alert" aria-live="assertive"></p>
-            </div>
-
-            <!-- Campo: E-mail -->
-            <div>
-              <label for="email" class="mb-1 block font-semibold">E-mail <span class="text-erro dark:text-red-300">*</span></label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                required
-                maxlength="120"
-                autocomplete="email"
-                placeholder="voce@exemplo.com"
-                aria-required="true"
-                aria-describedby="email-erro"
-                class="fc-campo w-full rounded-xl border border-borda bg-white px-4 py-3 dark:border-noite-borda dark:bg-noite"
-              >
-              <p id="email-erro" class="mt-1 hidden text-sm font-semibold text-erro dark:text-red-300" role="alert" aria-live="assertive"></p>
-            </div>
-
-            <!-- Campo: Celular (opcional) -->
-            <div>
-              <label for="telefone" class="mb-1 block font-semibold">Celular</label>
-              <input
-                type="tel"
-                id="telefone"
-                name="telefone"
-                autocomplete="tel"
-                maxlength="15"
-                pattern="\([0-9]{2}\) [0-9]{4,5}-[0-9]{4}"
-                inputmode="numeric"
-                placeholder="(16) 99999-0000"
-                aria-describedby="telefone-erro"
-                class="fc-campo w-full rounded-xl border border-borda bg-white px-4 py-3 dark:border-noite-borda dark:bg-noite"
-              >
-              <p id="telefone-erro" class="mt-1 hidden text-sm font-semibold text-erro dark:text-red-300" role="alert" aria-live="assertive"></p>
-            </div>
-
-            <!-- Campo: Perfil -->
-            <div>
-              <label for="perfil" class="mb-1 block font-semibold">Você é <span class="text-erro dark:text-red-300">*</span></label>
-              <select
-                id="perfil"
-                name="perfil"
-                required
-                aria-required="true"
-                aria-describedby="perfil-erro"
-                class="fc-campo w-full rounded-xl border border-borda bg-white px-4 py-3 dark:border-noite-borda dark:bg-noite"
-              >
-                <option value="">Escolha uma opção</option>
-                <option>Produtor rural</option>
-                <option>Cooperativa ou associação</option>
-                <option>Comprador, feira ou mercado</option>
-                <option>Técnico ou agrônomo</option>
-                <option>Outro</option>
-              </select>
-              <p id="perfil-erro" class="mt-1 hidden text-sm font-semibold text-erro dark:text-red-300" role="alert" aria-live="assertive"></p>
-            </div>
-
-            <!-- Campo: Assunto -->
-            <fieldset class="sm:col-span-2">
-              <legend class="mb-2 font-semibold">Assunto <span class="text-erro dark:text-red-300">*</span></legend>
-              <div class="flex flex-wrap gap-6">
-                <label class="fc-label-radio flex items-center gap-2">
-                  <input type="radio" name="assunto" value="Dúvida" class="size-4 accent-raiz"> Dúvida
-                </label>
-                <label class="fc-label-radio flex items-center gap-2">
-                  <input type="radio" name="assunto" value="Sugestão" class="size-4 accent-raiz"> Sugestão
-                </label>
-                <label class="fc-label-radio flex items-center gap-2">
-                  <input type="radio" name="assunto" value="Quero testar" id="assunto-testar" class="size-4 accent-raiz"> Quero testar o Raiz
-                </label>
-              </div>
-              <p id="assunto-erro" class="mt-1 hidden text-sm font-semibold text-erro dark:text-red-300" role="alert" aria-live="assertive"></p>
-            </fieldset>
-
-            <!-- Campo: Mensagem com contador de caracteres -->
-            <div class="sm:col-span-2">
-              <label for="mensagem" class="mb-1 block font-semibold">Mensagem <span class="text-erro dark:text-red-300">*</span> <span class="text-sm font-normal text-texto-2 dark:text-slate-300">(mín. 20, máx. 500 caracteres)</span></label>
-              <textarea
-                id="mensagem"
-                name="mensagem"
-                rows="5"
-                required
-                minlength="20"
-                placeholder="Escreva sua mensagem (mínimo 20, máximo 500 caracteres)."
-                aria-required="true"
-                aria-describedby="mensagem-erro mensagem-contador"
-                class="fc-campo w-full rounded-xl border border-borda bg-white px-4 py-3 dark:border-noite-borda dark:bg-noite"
-              ></textarea>
-              <div class="fc-contador-row mt-1">
-                <p id="mensagem-erro" class="hidden text-sm font-semibold text-erro dark:text-red-300" role="alert" aria-live="assertive"></p>
-                <p id="mensagem-contador" class="text-sm text-texto-2 dark:text-slate-300" aria-live="polite">
-                  <span id="mensagem-contagem">0</span>/500 caracteres
-                </p>
-              </div>
-            </div>
-
-            <!-- Campo: Aceite -->
-            <div class="sm:col-span-2">
-              <label class="fc-label-radio flex items-start gap-2">
-                <input
-                  type="checkbox"
-                  id="aceite"
-                  name="aceite"
-                  required
-                  aria-required="true"
-                  aria-describedby="aceite-erro"
-                  class="mt-1 size-4 accent-raiz"
-                >
-                <span>Concordo que meus dados sejam usados só para responder este contato. <span class="text-erro dark:text-red-300">*</span></span>
-              </label>
-              <p id="aceite-erro" class="mt-1 hidden text-sm font-semibold text-erro dark:text-red-300" role="alert" aria-live="assertive"></p>
-            </div>
-
-          </div>
-          <div class="mt-6 flex flex-wrap gap-3">
-            <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-raiz px-6 py-3 font-semibold text-white duration-300 hover:bg-raiz-escuro">Enviar mensagem <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></button>
-            <button type="reset" id="btn-limpar-contato" class="inline-flex items-center justify-center rounded-xl border-2 border-raiz px-6 py-3 font-semibold text-raiz duration-300 hover:bg-raiz hover:text-white dark:border-broto dark:text-broto">Limpar</button>
-          </div>
-        </form>
-
-        <aside class="flex flex-col gap-6" aria-label="Equipe do projeto">
-          <div class="rounded-2xl border border-borda bg-white p-6 dark:border-noite-borda dark:bg-noite-card">
-            <h3 class="mb-3 text-xl font-bold">Equipe do projeto</h3>
-            <!-- Integrantes do grupo e RMs -->
-            <ul class="divide-y divide-borda dark:divide-noite-borda">
-              <li class="flex justify-between gap-3 py-2"><span>Alexandre Oliveira Machado</span><span class="shrink-0 text-texto-2 dark:text-slate-300">RM575671</span></li>
-              <li class="flex justify-between gap-3 py-2"><span>Francisco Wellington da Silva Rodrigues</span><span class="shrink-0 text-texto-2 dark:text-slate-300">RM566700</span></li>
-              <li class="flex justify-between gap-3 py-2"><span>Luiza Eduarda Luza Neckel</span><span class="shrink-0 text-texto-2 dark:text-slate-300">RM576827</span></li>
-              <li class="flex justify-between gap-3 py-2"><span>Paulo Henrique Oliveira Freitas</span><span class="shrink-0 text-texto-2 dark:text-slate-300">RM574796</span></li>
-              <li class="flex justify-between gap-3 py-2"><span>Richard Henrique Godoy de Almeida</span><span class="shrink-0 text-texto-2 dark:text-slate-300">RM574660</span></li>
-            </ul>
-          </div>
-          <div class="rounded-2xl bg-folha p-6 text-sm dark:bg-noite-card">
-            <p class="font-bold">Projeto acadêmico</p>
-            <p class="text-texto-2 dark:text-slate-300">O formulário confere os dados, mas não envia nada. Nenhuma informação sai do seu navegador.</p>
-          </div>
-        </aside>
-      </div>
-    </section>
   </main>
 
-  <footer class="mx-auto max-w-6xl px-4 pb-24 text-sm text-texto-2 dark:text-slate-400 lg:pb-8">
-    Raiz · caderno de campo digital · protótipo acadêmico FIAP · PBL Fase 4 · 2026. Nomes, lugares e números são dados de demonstração.
+  <footer class="mx-auto max-w-6xl border-t border-borda px-4 py-6 text-center text-sm text-texto-2">
+    Projeto acadêmico · FIAP · ODS 2
   </footer>
 
-  <script src="./js/app.js"></script>
 </body>
 </html>

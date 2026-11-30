@@ -71,8 +71,8 @@ O app funciona de verdade dentro da página: o que você registra aparece no In�
 
 ## Onde editar
 
-- **Pitch Vídeo:** em `dist/index.html`, procure `PITCH VÍDEO`. O ID do vídeo aparece no `src` do iframe e no `href` do link.
-- **Equipe:** em `dist/index.html`, procure `Equipe do projeto`.
+- **Pitch Vídeo:** em `dist/index.html` (boas-vindas), procure `PITCH VÍDEO`, e também em `dist/painel.html`. O ID do vídeo aparece no `src` do iframe e no `href` do link.
+- **Equipe:** em `dist/painel.html`, procure `Equipe do projeto`.
 - **Cores:** em `src/input.css`, bloco `@theme`. Depois rode `npm run build`.
 
 ## Deploy (GitHub Pages)
@@ -96,7 +96,8 @@ package.json
 package-lock.json
 src/input.css            (entrada do Tailwind, não vai para o navegador)
 dist/
-  index.html
+  index.html             (boas-vindas, primeira página do site)
+  painel.html            (painel com as telas do Raiz)
   404.html               (página de endereço não encontrado)
   css/styles.css         (CSS gerado pelo Tailwind)
   js/app.js

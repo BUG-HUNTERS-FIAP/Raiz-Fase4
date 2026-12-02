@@ -2,9 +2,10 @@
 
 Versão web das telas do Raiz, caderno de campo digital para a agricultura familiar (ODS 2, meta 2.3). Feito com HTML, Tailwind CSS e JavaScript, do jeito que as apostilas das Fases 3 e 4 ensinam.
 
-- **Pitch Vídeo:** https://youtu.be/I5J52yaLe0c
+- **Pitch Vídeo (Fase 4):** https://youtu.be/IAQuZjM8VLc
 - **Protótipo online (deploy):** https://bug-hunters-fiap.github.io/Raiz-Fase4/
-- **Versão da Fase 3:** https://richardalmeida-dev.github.io/Raiz-Fase3/
+- **Repositório:** https://github.com/BUG-HUNTERS-FIAP/Raiz-Fase4
+- **Versão da Fase 3:** https://richardalmeida-dev.github.io/Raiz-Fase3/ (Pitch Vídeo da Fase 3: https://youtu.be/I5J52yaLe0c)
 
 ## Integrantes · Grupo Bug Hunters
 
@@ -18,9 +19,9 @@ Versão web das telas do Raiz, caderno de campo digital para a agricultura famil
 
 ## Como abrir
 
-Abra o arquivo `dist/index.html` no navegador (ou o `index.html` da raiz, que leva até ele). O CSS já está gerado em `dist/css/styles.css`, então não precisa instalar nada só para ver.
+Abra o arquivo `dist/index.html` no navegador (ou o `index.html` da raiz, que leva até ele). Ele abre a página de boas-vindas, e o botão "Acessar plataforma" leva ao painel (`dist/painel.html`). O CSS já está gerado em `dist/css/styles.css`, então não precisa instalar nada só para ver.
 
-O vídeo do Início é um iframe do YouTube. Aberto direto do computador (endereço `file://`), o YouTube pode recusar o player. Nesse caso, use o link logo abaixo do vídeo ou a versão online.
+O Pitch Vídeo das boas-vindas e do Início é do YouTube. Aberto direto do computador (endereço `file://`), o YouTube pode recusar o player. Nesse caso, use o link logo abaixo do vídeo ou a versão online.
 
 Para editar as classes do Tailwind, gere o CSS de novo (igual à aula de Tailwind):
 
@@ -31,7 +32,11 @@ npm run build
 
 O `npm run build` fica rodando com `--watch` e atualiza o CSS sempre que uma classe muda no HTML ou no JS.
 
-## As 5 seções
+## Página de boas-vindas (nova na Fase 4)
+
+Primeira página do site, feita a partir do feedback do professor: explica o que é o Raiz antes de mostrar os números. Tem a apresentação do projeto, os 6 cards do que dá para fazer em cada tela, o Pitch Vídeo com o link e o rodapé sobre a norma de rastreabilidade (INC 02/2018, MAPA e Anvisa).
+
+## As 5 seções do painel
 
 1. **Início (home):** saudação, atalhos, resumo (aplicações, lotes e talhões em carência), talhões, últimos registros e o Pitch Vídeo com o link.
 2. **Registrar aplicação:** registro por voz (simulado) ou pelo formulário. Ao salvar, mostra a data em que o talhão vai poder ser colhido.
@@ -46,14 +51,28 @@ O `npm run build` fica rodando com `--watch` e atualiza o CSS sempre que uma cla
      - botão "Colher" nos talhões liberados, que já escolhe o talhão no formulário de colheita;
      - os cartões de talhão do Início abrem a tela Talhões já filtrada no talhão clicado.
 4. **Procedência:** o que o comprador vê ao escanear o QR do lote.
-5. **Fale Conosco:** formulário validado pelo HTML5 e a equipe do projeto.
+5. **Fale Conosco:** formulário com validação em JavaScript (nova na Fase 4) e a equipe do projeto.
+   - **Nome completo:** obrigatório, com nome e sobrenome, e pelo menos 2 letras em cada um.
+   - **E-mail:** obrigatório e em formato válido.
+   - **Mensagem:** obrigatória, de 20 a 500 caracteres, com contador.
+   - Também valida o perfil, o assunto e o aceite. Cada erro aparece embaixo do campo, e o envio mostra uma confirmação. O envio é simulado: nenhum dado sai do navegador.
 
 O app funciona de verdade dentro da página: o que você registra aparece no Início, nos Talhões, no relatório e na Procedência. Os dados ficam em arrays na memória, então ao recarregar a página tudo volta ao exemplo inicial (nesta fase não há banco de dados).
+
+## Usabilidade (Fase 4)
+
+- Menu igual em todas as telas, com a tela atual marcada e a seção no endereço (dá para voltar e compartilhar o link).
+- Layout para celular, tablet e computador, com menu fixo embaixo no celular.
+- Foco visível e navegação pelo teclado, textos alternativos e avisos lidos pelo leitor de tela.
+- Modo escuro lembrado para a próxima visita e respeito à preferência de menos movimento.
+- Mensagens de erro claras nos formulários e confirmação depois de cada ação.
+- Imagens em WebP e CSS minificado no deploy.
 
 ## Recursos usados (das aulas)
 
 - **HTML5 semântico:** `header`, `nav`, `main`, `section`, `article`, `aside`, `footer`, `fieldset`/`legend`, `table`, `iframe`.
-- **Validação do HTML5 no Fale Conosco e nos formulários:** `required`, `type="email"`, `type="tel"`, `type="number"` com `min`/`max`, `type="date"` com `max`, `pattern`, `minlength` e `maxlength`.
+- **Validação em JavaScript no Fale Conosco (Fase 4):** funções de validação por campo, `trim`, `split`, expressão regular para o formato do e-mail, contador de caracteres com o evento `input` e mensagens de erro no DOM.
+- **Validação do HTML5 nos outros formulários:** `required`, `type="email"`, `type="tel"`, `type="number"` com `min`/`max`, `type="date"` com `max`, `pattern`, `minlength` e `maxlength`.
 - **Tailwind CSS (aula 02):**
   - instalação pela CLI;
   - `src/input.css` com `@import "tailwindcss"`;
@@ -88,7 +107,7 @@ O andamento aparece na aba **Actions** do repositório. Endereço que não exist
 ## Estrutura
 
 ```
-Raiz-Fase3-BugHunters.pdf  (link do Pitch Vídeo e nomes completos do grupo)
+Raiz-Fase4-BugHunters.pdf  (nomes completos do grupo, link do Pitch Vídeo e do deploy)
 README.md
 .github/workflows/deploy.yml  (deploy automático no GitHub Pages)
 index.html               (atalho para dist/index.html)

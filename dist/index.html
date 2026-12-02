@@ -108,19 +108,14 @@
     </section>
 
     <!-- ===================== PITCH VÍDEO ===================== -->
-    <!-- O enunciado pede o Pitch Vídeo na primeira página. Este bloco está reservado para o vídeo da Fase 4 (parte 5, Xande).
-         Para colocar o vídeo:
-           1. Troque a div "espaco-video" pelo iframe abaixo, com o ID do vídeo no lugar de ID_DO_VIDEO:
-              <iframe class="aspect-video w-full rounded-xl bg-noite" src="https://www.youtube.com/embed/ID_DO_VIDEO" title="Pitch vídeo do Raiz" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-           2. No link "link-video", troque o href e o texto pelo endereço youtu.be/ID_DO_VIDEO.
+    <!-- O enunciado pede o Pitch Vídeo na primeira página. Vídeo da Fase 4 publicado no YouTube (ID IAQuZjM8VLc).
+         Para trocar o vídeo, mude o ID no src do iframe e no href e no texto do link "link-video".
          O iframe fica com loading="lazy" para o player do YouTube só carregar quando a pessoa chegar nesta parte da página. -->
     <section id="pitch-video" class="mt-10 rounded-2xl border border-borda bg-white p-5 sm:p-6" aria-labelledby="titulo-pitch">
       <h2 id="titulo-pitch" class="text-2xl font-bold sm:text-3xl">Pitch Vídeo</h2>
       <p class="mt-2 text-texto-2">Em poucos minutos, veja o Raiz funcionando e as mudanças desta fase.</p>
-      <div id="espaco-video" class="mt-4 flex aspect-video w-full items-center justify-center rounded-xl border-2 border-dashed border-borda bg-areia p-4 text-center text-texto-2">
-        O vídeo da Fase 4 entra aqui.
-      </div>
-      <p class="mt-3 text-sm">Link do vídeo: <a id="link-video" href="#pitch-video" class="font-semibold text-raiz underline underline-offset-4 hover:text-raiz-escuro focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-raiz">em breve</a></p>
+      <iframe class="mt-4 aspect-video w-full rounded-xl bg-noite" src="https://www.youtube.com/embed/IAQuZjM8VLc" title="Pitch vídeo do Raiz · Fase 4" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <p class="mt-3 text-sm">Link do vídeo: <a id="link-video" href="https://youtu.be/IAQuZjM8VLc" target="_blank" rel="noopener" class="font-semibold text-raiz underline underline-offset-4 hover:text-raiz-escuro focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-raiz">youtu.be/IAQuZjM8VLc<span class="sr-only"> (abre em nova aba)</span></a></p>
     </section>
 
     <!-- ===================== RODAPÉ: PROCEDÊNCIA ===================== -->
@@ -141,7 +136,7 @@
   </main>
 
   <footer class="mx-auto max-w-6xl border-t border-borda px-4 py-6 text-center text-sm text-texto-2">
-    Projeto acadêmico · FIAP · ODS 2
+    Projeto acadêmico · FIAP · ODS 2 · Grupo Bug Hunters · 2026
   </footer>
 
 </body>

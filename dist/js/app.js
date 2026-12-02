@@ -230,7 +230,7 @@ botaoVideo.addEventListener('click', () => {
   const player = document.createElement('iframe')
   player.className = 'aspect-video w-full rounded-xl bg-noite'
   player.src = 'https://www.youtube.com/embed/' + botaoVideo.dataset.video + '?autoplay=1'
-  player.title = 'Pitch vídeo do Raiz: navegação pelas telas'
+  player.title = 'Pitch vídeo do Raiz · Fase 4'
   player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
   player.referrerPolicy = 'strict-origin-when-cross-origin'
   player.allowFullscreen = true
